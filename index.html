@@ -153,6 +153,12 @@ dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);co
 dialog::backdrop{background:rgb(0 0 0/.35)}
 .note{margin-top:-14px;margin-bottom:22px}
 .tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.e.g,.ad.g{background:var(--card);color:var(--ink);border:1px solid var(--water);border-left:3px solid var(--water)}
+.ev b.g{color:var(--water)}
+.gbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-6px 0 14px;font-size:13px;color:var(--mut)}
+.gbar i{width:10px;height:10px;border-radius:3px;border:2px solid var(--water);display:inline-block}
+.hr{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mut)}
+.hr b{color:var(--ink);font:600 18px Outfit,sans-serif}
 @media(max-width:900px){
  .app{grid-template-columns:minmax(0,1fr);background:none}
  nav.side{position:fixed;inset:auto 0 0 0;top:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);z-index:9;justify-content:space-around;gap:0}
@@ -161,6 +167,7 @@ dialog::backdrop{background:rgb(0 0 0/.35)}
  main{padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  .notes{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:600px){.chips.ex{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips.ex .chip{flex:none}.wkhead h2{flex-basis:100%;font-size:19px}.gbar .chip{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -266,6 +273,68 @@ async function initRemote(){
  }catch(e){}
 }
 
+/* ---------- Google Kalender (nur lesen) ---------- */
+const GK='planner2027.google';
+let G={cid:'',tok:'',exp:0,on:false,events:[],ts:0,err:''};
+try{Object.assign(G,JSON.parse(localStorage.getItem(GK)||'{}'))}catch(e){}
+const gSave=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
+const REDIR=location.origin+location.pathname;
+function gLogin(){
+ if(!G.cid)return;
+ const q=new URLSearchParams({client_id:G.cid,redirect_uri:REDIR,response_type:'token',scope:'https://www.googleapis.com/auth/calendar.readonly',include_granted_scopes:'true',state:'gcal'});
+ location.href='https://accounts.google.com/o/oauth2/v2/auth?'+q;
+}
+async function gFetch(){
+ if(!G.tok||Date.now()>G.exp){gLogin();return}
+ G.err='Lädt …';render();
+ const H={headers:{Authorization:'Bearer '+G.tok}},api='https://www.googleapis.com/calendar/v3';
+ try{
+  const cl=await fetch(api+'/users/me/calendarList?minAccessRole=reader',H).then(r=>{if(r.status===401)throw 401;if(!r.ok)throw r.status;return r.json()});
+  const cals=(cl.items||[]).filter(c=>c.selected!==false&&!c.hidden);
+  const t0=addD(mon(new Date()),-28).toISOString(),t1=addD(mon(new Date()),84).toISOString(),out=[];
+  for(const c of cals){
+   const q=new URLSearchParams({timeMin:t0,timeMax:t1,singleEvents:'true',orderBy:'startTime',maxResults:'500'});
+   const r=await fetch(api+'/calendars/'+encodeURIComponent(c.id)+'/events?'+q,H);if(!r.ok)continue;
+   for(const e of(await r.json()).items||[]){
+    if(e.status==='cancelled')continue;
+    const title=String(e.summary||'(ohne Titel)'),cal=String(c.summaryOverride||c.summary||'');
+    if(e.start?.date){let d=pd(e.start.date);const end=pd(e.end?.date||e.start.date);do{out.push({id:'g'+out.length,title,date:ymd(d),time:null,dur:0,g:1,cal});d=addD(d,1)}while(d<end)}
+    else if(e.start?.dateTime){const a=new Date(e.start.dateTime),b=new Date(e.end?.dateTime||a);out.push({id:'g'+out.length,title,date:ymd(a),time:pad(a.getHours())+':'+pad(a.getMinutes()),dur:Math.max(15,Math.round((b-a)/6e4)),g:1,cal})}
+   }
+  }
+  G.events=out;G.ts=Date.now();G.err='';G.on=true;
+ }catch(e){if(e===401){G.tok='';G.err='Anmeldung abgelaufen. Tippe auf Aktualisieren.'}else G.err='Konnte Google nicht erreichen.'}
+ gSave();render();
+}
+{const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get('state')==='gcal'){
+  if(h.get('access_token')){G.tok=h.get('access_token');G.exp=Date.now()+((+h.get('expires_in')||3600)-60)*1000;G.on=true;gSave();setTimeout(gFetch,0)}
+  else G.err='Verbindung abgebrochen.';
+  history.replaceState(null,'',REDIR+'#woche');view='woche';
+ }}
+const gAge=()=>{if(!G.ts)return'noch nie';const m=Math.round((Date.now()-G.ts)/6e4);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tagen'};
+
+/* ---------- Apple Health (über Kurzbefehl) ---------- */
+function parseHealth(txt){
+ const t=String(txt||''),num=re=>{const m=t.match(re);return m?m[1]:null},out={};
+ let v=num(/schritte\s*[=:]\s*([\d.,\s]+)/i);if(v){const n=parseInt(v.replace(/[^\d]/g,''));if(n>=0)out.steps=n}
+ v=num(/schlaf\s*[=:]\s*([\d.,]+)/i);if(v){let n=parseFloat(v.replace(/\.(?=\d{3}\b)/g,'').replace(',','.'));if(n>1440)n/=3600;else if(n>24)n/=60;if(n>0)out.sleep=Math.round(n*4)/4}
+ v=num(/puls\s*[=:]\s*([\d.,]+)/i);if(v){const n=Math.round(parseFloat(v.replace(',','.')));if(n>20&&n<250)out.hr=n}
+ return out;
+}
+function applyHealth(txt){
+ const h=parseHealth(txt);if(!Object.keys(h).length)return false;
+ chD(d=>{if(h.steps!=null)d.steps=h.steps;if(h.sleep)d.sleep=h.sleep;if(h.hr)d.hr=h.hr;d.hts=Date.now()});return true;
+}
+function healthDlg(msg){
+ const dl=$('#dlg');
+ dl.innerHTML=`<form method="dialog" data-f="health" style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:22px">Gesundheitsdaten einfügen</h2>
+ <p class="mut" style="margin:0">${esc(msg||'Füge hier den Text aus dem Kurzbefehl ein, oder tippe die Werte selbst.')}</p>
+ <textarea id="hIn" rows="3" placeholder="schritte=8123;schlaf=7,5;puls=58"></textarea>
+ <div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-a="dlgClose">Abbrechen</button><button class="btn p">Übernehmen</button></div></form>`;
+ dl.showModal();
+}
+
 /* ---------- Helfer ---------- */
 const P=()=>S.profile;
 const day=(k=today())=>S.days[k]||(S.days[k]={});
@@ -283,7 +352,7 @@ function score(k){
 }
 function eventsOn(k){
  const dt=pd(k),i=wdi(dt);
- return S.events.filter(e=>e.repeat?e.repeat.includes(i)&&k>=e.date:e.date===k).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ return S.events.filter(e=>e.repeat?e.repeat.includes(i)&&k>=e.date:e.date===k).concat(G.on?G.events.filter(e=>e.date===k):[]).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
 }
 const ringSvg=(f,sz=76)=>{const r=30,c=2*Math.PI*r;return`<svg viewBox="0 0 76 76" width="${sz}" height="${sz}"><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 38 38)"/></svg>`};
 
@@ -306,7 +375,7 @@ function vHeute(){
  <div class="grid">
  ${gift.msg?`<section class="card gift"><p>${esc(gift.msg)}</p>${gift.from?`<div class="small">${esc(gift.from)}</div>`:''}</section>`:''}
  <section class="card"><h2>Heute<span class="r">${evs.length} Termine</span></h2>
-  ${evs.length?evs.map(e=>`<div class="ev"><b>${esc(e.time||'Ganz.')}</b><span>${esc(e.title)}</span></div>`).join(''):'<p class="mut">Keine Termine. Ein freier Tag.</p>'}
+  ${evs.length?evs.map(e=>`<div class="ev"><b class="${e.g?'g':''}">${esc(e.time||'Ganz.')}</b><span>${esc(e.title)}</span></div>`).join(''):'<p class="mut">Keine Termine. Ein freier Tag.</p>'}
   <div style="margin-top:14px">${todos.map(t=>`<div class="chk ${t.done?'on':''}"><button class="row" style="flex:1;gap:12px;min-height:40px;text-align:left" data-a="todo" data-id="${t.id}"><i></i><span>${esc(t.t)}</span></button><button class="x" data-a="todoDel" data-id="${t.id}" aria-label="Löschen">×</button></div>`).join('')}</div>
   <form class="add" data-f="todo"><input id="todoIn" placeholder="To-do für heute …" aria-label="Neues To-do" autocomplete="off"><button class="btn ic p" aria-label="Hinzufügen">+</button></form></section>
  <section class="card"><h2>Schlaf<span class="r">Ziel: ${g.sleep} Std.</span></h2>
@@ -328,7 +397,10 @@ function vHeute(){
  <section class="card"><h2>Bewegung<span class="r">Ziel ${nf(g.steps)}</span></h2>
   <label class="f">Schritte heute<input id="stepsIn" type="number" inputmode="numeric" min="0" step="100" value="${d.steps||''}" placeholder="0"></label>
   <div class="bar" style="margin-top:14px"><div style="width:${Math.min(100,(d.steps||0)/g.steps*100)}%"></div></div>
-  <button class="chk ${d.workout?'on':''}" data-a="workout" style="margin-top:8px"><i></i><span>Workout gemacht</span></button></section>
+  <button class="chk ${d.workout?'on':''}" data-a="workout" style="margin-top:8px"><i></i><span>Workout gemacht</span></button>
+  ${d.hr?`<div class="hr"><span>Ruhepuls <b>${d.hr}</b> bpm</span></div>`:''}
+  <button class="btn" data-a="health" style="margin-top:12px;width:100%;justify-content:center">Gesundheitsdaten einfügen</button>
+  ${d.hts?`<p class="small" style="margin:8px 0 0;text-align:center">Aus Health übernommen um ${new Date(d.hts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</p>`:''}</section>
  ${p.habits.map(hb=>{const n=Math.max(0,Math.round((pd(k)-pd(hb.start))/864e5));const nx=ms.find(m=>m>n)||n+1;return`<section class="card streak"><h2>${esc(hb.name)}</h2>
   <div class="row" style="justify-content:space-between"><div><div class="big">${n}</div><div class="small">Nächste Medaille bei ${nx} Tagen</div></div><button class="btn" data-a="hreset" data-id="${hb.id}">Neu starten</button></div>
   <div class="steps">${ms.slice(0,5).map(m=>`<span class="${n>=m?'on':''}"><div></div>${m}T</span>`).join('')}</div></section>`}).join('')}
@@ -350,16 +422,17 @@ function vWoche(){
  const hrs=Array.from({length:H1-H0},(_,i)=>H0+i);
  const cols=ds.map(dt=>{const k=ymd(dt),ev=eventsOn(k).filter(e=>e.time);
   return`<div class="col ${k===t?'today':''}">${hrs.map(()=>'<div class="hl"></div>').join('')}
-  ${ev.map(e=>{const[h,m]=e.time.split(':').map(Number),top=((h-H0)+m/60)*HH,ht=Math.max(22,(e.dur||60)/60*HH-2);if(h<H0)return'';return`<button class="e" style="top:${top}px;height:${ht}px" data-a="evOpen" data-id="${e.id}" data-k="${k}">${esc(e.title)}<small>${esc(e.time)}</small></button>`}).join('')}
+  ${ev.map(e=>{const[h,m]=e.time.split(':').map(Number),top=((h-H0)+m/60)*HH,ht=Math.max(22,(e.dur||60)/60*HH-2);if(h<H0)return'';return`<button class="e ${e.g?'g':''}" style="top:${top}px;height:${ht}px" data-a="evOpen" data-id="${e.id}" data-k="${k}">${esc(e.title)}<small>${esc(e.time)}</small></button>`}).join('')}
   ${k===t&&now.getHours()>=H0?`<div class="now" style="top:${((now.getHours()-H0)+now.getMinutes()/60)*HH}px"></div>`:''}</div>`}).join('');
  const ex=['Zahnarzt Di 16 Uhr','Pilates jeden Mo Mi 8 Uhr','Mamas Geburtstag 20.12.','Kaffee mit Lena morgen 15:30'];
  return`<div class="head"><div><h1>Meine Woche</h1><p>Schreib einfach, was ansteht. Der Planner trägt es ein.</p></div></div>
  <form class="add card" data-f="quick" style="margin:0 0 6px;padding:10px;border-radius:999px"><input id="quickIn" placeholder="z. B. Zahnarzt Di 16 Uhr" aria-label="Termin eintragen" autocomplete="off" style="border:0;background:none"><button class="btn p">Eintragen</button></form>
- <div class="chips" style="margin-bottom:22px">${ex.map(x=>`<button class="chip" data-a="ex" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+ <div class="chips ex" style="margin-bottom:22px">${ex.map(x=>`<button class="chip" data-a="ex" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
  <p class="small" id="quickMsg" style="min-height:20px;margin:-12px 0 12px"></p>
  <div class="wkhead"><h2>${fmtS(ds[0])} – ${fmtS(ds[6])}</h2><button class="btn ic" data-a="wk" data-v="-1" aria-label="Vorige Woche">‹</button><button class="btn" data-a="wk" data-v="0">Heute</button><button class="btn ic" data-a="wk" data-v="1" aria-label="Nächste Woche">›</button></div>
+ ${G.cid?`<div class="gbar"><i></i><span>Google Kalender · ${G.err?esc(G.err):'aktualisiert '+gAge()}</span><button class="chip" data-a="gSync">Aktualisieren</button></div>`:''}
  <div class="cal"><div class="calg"><div class="dh"></div>${ds.map((dt,i)=>`<div class="dh ${ymd(dt)===t?'today':''}">${WDN[i]}<b>${dt.getDate()}</b></div>`).join('')}
- <div></div><div class="allday">${ds.map(dt=>`<div>${eventsOn(ymd(dt)).filter(e=>!e.time).map(e=>`<button class="ad" data-a="evOpen" data-id="${e.id}" data-k="${ymd(dt)}">${esc(e.title)}</button>`).join('')}</div>`).join('')}</div>
+ <div></div><div class="allday">${ds.map(dt=>`<div>${eventsOn(ymd(dt)).filter(e=>!e.time).map(e=>`<button class="ad ${e.g?'g':''}" data-a="evOpen" data-id="${e.id}" data-k="${ymd(dt)}">${esc(e.title)}</button>`).join('')}</div>`).join('')}</div>
  <div class="hours">${hrs.map(h=>`<div class="hl">${pad(h)}</div>`).join('')}</div>${cols}</div></div>`;
 }
 const WD={mo:0,montag:0,mon:0,monday:0,di:1,dienstag:1,tue:1,tuesday:1,mi:2,mittwoch:2,wed:2,wednesday:2,do:3,donnerstag:3,thu:3,thursday:3,fr:4,freitag:4,fri:4,friday:4,sa:5,samstag:5,sat:5,saturday:5,so:6,sonntag:6,sun:6,sunday:6};
@@ -404,8 +477,10 @@ async function addQuick(str){
  msg(`Eingetragen: ${e.title}, ${e.repeat?'jeden '+e.repeat.map(i=>WDN[i]).join(', '):fmtL(d)}${e.time?' um '+e.time:''}`);
 }
 function openEv(id,k){
- const e=S.events.find(x=>x.id===id);if(!e)return;
  const dl=$('#dlg');
+ const ge=G.events.find(x=>x.id===id);
+ if(ge){dl.innerHTML=`<div style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:22px">${esc(ge.title)}</h2><p class="mut" style="margin:0">${esc(fmtL(pd(ge.date)))}${ge.time?' · '+esc(ge.time)+' Uhr, '+ge.dur+' Min.':' · ganztägig'}</p><p class="small" style="margin:0">Aus Google Kalender${ge.cal?' („'+esc(ge.cal)+'“)':''}. Ändern kannst du ihn in Google.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="dlgClose">Schließen</button></div></div>`;dl.showModal();return}
+ const e=S.events.find(x=>x.id===id);if(!e)return;
  dl.innerHTML=`<form method="dialog" data-f="ev" data-id="${e.id}" style="display:flex;flex-direction:column;gap:12px">
  <h2 style="font-size:22px">Termin</h2>
  <label class="f">Titel<input id="evT" value="${esc(e.title)}"></label>
@@ -498,6 +573,11 @@ function vIch(){
   <label class="f">Nachricht<textarea id="gMsg" rows="3" placeholder="Für dein bestes Jahr …">${esc(gift.msg)}</textarea></label>
   <label class="f" style="margin-top:10px">Von<input id="gFrom" value="${esc(gift.from)}" placeholder="Dein Name"></label>
   <button class="btn p" data-a="giftSave" style="margin-top:12px">Widmung speichern</button><span class="small" id="giftMsg"></span></section>`:''}
+ <section class="card"><h2>Google Kalender</h2>
+  ${G.on&&G.cid?`<p class="mut" style="margin-top:0">Verbunden · aktualisiert ${esc(gAge())}${G.err?' · '+esc(G.err):''}</p><div class="row"><button class="btn p" data-a="gSync">Aktualisieren</button><button class="btn" data-a="gOff">Trennen</button></div>`
+  :`<p class="small" style="margin-top:0">Zeigt deine Google-Termine in „Meine Woche“ und auf „Heute“. Nur lesen, nichts wird geändert.</p>
+  <label class="f">Client-ID<input id="gCid" value="${esc(G.cid)}" placeholder="….apps.googleusercontent.com" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <button class="btn p" data-a="gConn" style="margin-top:12px">Mit Google verbinden</button>${G.err?`<p class="small">${esc(G.err)}</p>`:''}`}</section>
  <section class="card"><h2>Daten</h2><p class="mut" style="margin-top:0" id="sync2">${esc(syncTxt)}</p>
   <p class="small" style="margin-top:0">Deine Daten liegen nur auf diesem Handy. Sichere sie ab und zu, z. B. in iCloud oder per Mail an dich selbst.</p>
   <div class="row"><button class="btn p" data-a="export">Backup sichern</button><label class="btn" for="impIn">Backup laden</label><input id="impIn" type="file" accept=".json,application/json" hidden></div>
@@ -536,6 +616,10 @@ document.addEventListener('click',e=>{
  case'hreset':ch('profile',()=>{const h=p.habits.find(x=>x.id===id);if(h)h.start=today()});break;
  case'wk':wkOff=v?wkOff+v:0;render();break;
  case'ex':{const q=$('#quickIn');q.value=b.dataset.v;q.focus();break}
+ case'gSync':gFetch();break;
+ case'gConn':{const v=($('#gCid')?.value||'').trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){G.err='Die Client-ID endet auf .apps.googleusercontent.com';render();break}G.cid=v;G.err='';gSave();gLogin();break}
+ case'gOff':G={...G,tok:'',exp:0,on:false,events:[],ts:0,err:''};gSave();render();break;
+ case'health':{if(navigator.clipboard?.readText)navigator.clipboard.readText().then(t=>{if(!applyHealth(t))healthDlg('In der Zwischenablage waren keine Werte. Starte zuerst den Kurzbefehl oder füge den Text hier ein.')},()=>healthDlg());else healthDlg();break}
  case'evOpen':openEv(id,b.dataset.k);break;
  case'evDel':S.events=S.events.filter(x=>x.id!==id);save('events');$('#dlg').close();render();break;
  case'dlgClose':$('#dlg').close();break;
@@ -559,6 +643,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
  const f=e.target.dataset.f;if(!f)return;e.preventDefault();
+ if(f==='health'){const ok=applyHealth($('#hIn').value);if(ok)$('#dlg').close();else $('#hIn').setCustomValidity('Keine Werte erkannt');return}
  if(f==='todo'){const t=$('#todoIn').value.trim();if(!t)return;chD(d=>{(d.todos=d.todos||[]).push({id:uid(),t,done:false})});$('#todoIn').value='';$('#todoIn').focus()}
  if(f==='quick'){const t=$('#quickIn').value.trim();if(!t)return;$('#quickIn').value='';addQuick(t).then(()=>$('#quickIn')?.focus())}
  if(f==='goal'){const t=$('#goalIn').value.trim();if(!t)return;ch('goals',()=>S.goals.push({id:uid(),t,cat:$('#goalCat').value,done:false}));$('#goalIn')?.focus()}
@@ -582,6 +667,7 @@ document.addEventListener('change',e=>{
 });
 
 render();
+if(G.on&&G.tok&&Date.now()<G.exp&&Date.now()-G.ts>15*6e4)gFetch();
 try{navigator.storage?.persist?.()}catch(e){}
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 setInterval(()=>{if(view==='woche'&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input'))render()},60000);
