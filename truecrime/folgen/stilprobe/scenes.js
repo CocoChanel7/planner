@@ -1,18 +1,5 @@
 // Stilprobe: eine durchgehende Welt, Kamera folgt der leuchtenden Figur. Welt: Zelle 0-900, Tunnel, Schacht hoch, Dach y=-1500, Ufer ab 3700, Wasser
 const HIT=[],STYLE={fluss:true,klein:true,akzent:'#ff4b46'};
-const at=id=>TL.scenes.find(s=>s.id==id).t0,key=(T,K)=>{if(T<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++)if(T<K[i][0]){const e=sm(K[i-1][0],K[i][0],T);return Array.isArray(K[i][1])?K[i][1].map((v,j)=>mix(K[i-1][1][j],v,e)):mix(K[i-1][1],K[i][1],e)}return K.at(-1)[1]};
-// Gliederfigur: Fuesse bei 0, Groesse 200. Posen als Gelenkpunkte [Kopf,Hals,Huefte,KnieL,FussL,KnieR,FussR,EllL,HandL,EllR,HandR]
-const PO={
- sit:q=>[[14,-118],[6,-96],[-12,-34],[34,-66],[40,0],[26,-60],[28,0],[30,-70],[46,-58],[22,-66],[44,-50]],
- dig:q=>{const s=Math.sin(q*13)*7;return[[16,-140],[8,-114],[-8,-50],[30,-44],[24,0],[-22,-14],[-56,0],[40,-92],[74+s,-100+s*.5],[36,-82],[66+s,-94]]},
- crawl:q=>{const s=Math.sin(q*7)*16;return[[74,-74],[50,-58],[-26,-52],[-12+s,-4],[-54+s,0],[-22-s,-4],[-62-s,0],[56-s,-28],[66-s,0],[48+s,-28],[58+s,0]]},
- climb:q=>{const s=Math.sin(q*7)*20;return[[4,-186],[2,-160],[-4,-92],[24,-66+s],[14,-26+s],[20,-62-s],[12,-18-s],[28,-172-s],[38,-206-s],[26,-168+s],[38,-200+s]]},
- stand:q=>[[2,-186],[0,-160],[0,-92],[8,-46],[9,0],[-6,-46],[-9,0],[15,-126],[17,-92],[-13,-126],[-16,-92]],
- walk:q=>{const s=Math.sin(q*6.5),c=Math.cos(q*6.5);return[[10,-184],[6,-158],[0,-92],[20*s+8,-48],[34*s,-Math.max(0,c)*16],[-20*s+8,-48],[-34*s,-Math.max(0,-c)*16],[-18*s,-124],[-26*s+14,-94],[18*s,-124],[26*s+14,-94]]},
- row:q=>{const s=Math.sin(q*3)*12;return[[8+s,-104],[4+s*.7,-80],[-8,-18],[26,-36],[44,-4],[22,-32],[40,-4],[28+s,-58],[48+s,-44],[24+s,-54],[46+s,-40]]}};
-function fig(x,y,s,pose,q,o={}){let P=PO[pose](q);if(o.to){const B=PO[o.to](q);P=P.map((a,i)=>[mix(a[0],B[i][0],o.k),mix(a[1],B[i][1],o.k)])}const c=o.c||'#f7f8fb';g.save();g.translate(x,y);g.scale(s*(o.dir||1),s);if(o.glow!==0)glow(0,-90,300,'rgba(190,210,255,.34)',o.glow||1);if(o.glow!==0){g.shadowColor='rgba(215,228,255,.85)';g.shadowBlur=22}const L=(a,w)=>line(a.map(i=>P[i]),c,w);L([2,3,4],14);L([2,5,6],14);L([1,2],20);L([1,7,8],11);L([1,9,10],11);el(P[0][0],P[0][1],24,25,c);g.shadowBlur=0;
- // Straeflingsstreifen + Auge als eigenes Merkmal
- const [n,h]=[P[1],P[2]];for(let i=1;i<4;i++){const u=i/4.2,a=Math.atan2(h[1]-n[1],h[0]-n[0])+1.571,X=mix(n[0],h[0],u),Y=mix(n[1],h[1],u);line([[X-Math.cos(a)*9,Y-Math.sin(a)*9],[X+Math.cos(a)*9,Y+Math.sin(a)*9]],o.st||'#11151f',5)}el(P[0][0]+10,P[0][1]-3,3.6,5,o.st||'#11151f');g.restore();return P}
 const cop=(x,y,s,q,dir)=>{g.save();fig(x,y,s,'walk',q,{c:'#a2343a',st:'#3d0d12',glow:0,dir});g.translate(x,y);g.scale(s*dir,s);poly([[-20,-200],[-26,-222],[10,-232],[44,-220],[40,-200]],'#7d1f26');rect(8,-203,46,6,'#5a1218');g.globalCompositeOperation='lighter';g.globalAlpha=.3;poly([[30,-96],[30,-90],[560,40],[560,-230]],lg(30,0,560,0,[0,'#ffb3a8'],[1,'rgba(0,0,0,0)']));g.restore()};
 const wall='#1b2230',edge='#3b475e';
 function world(T){const a=at('a'),b=at('b'),c=at('c'),d=at('d'),e=at('e'),f=at('f'),G=at('g'),h=at('h'),E=TL.dur;

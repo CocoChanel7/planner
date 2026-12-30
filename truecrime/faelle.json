@@ -1,8 +1,33 @@
 {
- "fertig":[
-  {"folge":"01-hinterkaifeck","fall":"Hinterkaifeck","hinweis":"alter Stil, Neuauflage möglich"},
-  {"folge":"02-db-cooper","fall":"D. B. Cooper"},
-  {"folge":"03-alcatraz","fall":"Alcatraz-Ausbruch 1962"}
+ "fertig": [
+  {
+   "folge": "01-hinterkaifeck",
+   "fall": "Hinterkaifeck",
+   "hinweis": "alter Stil, Neuauflage möglich"
+  },
+  {
+   "folge": "02-db-cooper",
+   "fall": "D. B. Cooper"
+  },
+  {
+   "folge": "03-alcatraz",
+   "fall": "Alcatraz-Ausbruch 1962"
+  },
+  {
+   "folge": "04-djatlow-pass",
+   "fall": "Djatlow-Pass",
+   "hinweis": "neuer Neon-Stil, Dopamin-Schleife"
+  }
  ],
- "ideen":["Djatlow-Pass","Max Headroom Hack","Zodiac-Killer","Black Dahlia","Jack the Ripper","Gardner-Kunstraub","Isdal-Frau","Flannan-Leuchtturm","YOGTZE","Somerton-Mann"]
+ "ideen": [
+  "Max Headroom Hack",
+  "Zodiac-Killer",
+  "Black Dahlia",
+  "Jack the Ripper",
+  "Gardner-Kunstraub",
+  "Isdal-Frau",
+  "Flannan-Leuchtturm",
+  "YOGTZE",
+  "Somerton-Mann"
+ ]
 }

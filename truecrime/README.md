@@ -29,3 +29,14 @@ Akzent, große Schlusszeile. Eigenes Merkmal: Streifen und Auge der Figur. `cons
 Stimme über `voice.json` (Supertonic, `sid` 5 = lebendigste Männerstimme; 7 und 8 = tiefer; 1 = Frau).
 
 Lizenzen: Supertonic (Lizenzdatei im Paket: MIT); Stimme Thorsten (CC0), Schriften Anton (OFL) und Special Elite (Apache 2.0), Musik selbst erzeugt.
+
+## Aufbau mit Dopamin-Schleife (ab Folge 4)
+Vorlage: `folgen/04-djatlow-pass`. Mehrere Schleifen hintereinander, jede aus vier Schritten:
+1. **Einsatz**: Figur zum Mitfiebern, Gefahr, Zeitdruck.
+2. **Große Frage**: nur so viel Kontext, dass eine Frage entsteht.
+3. **Finte**: alles deutet auf A, dann kommt B.
+4. **Rehook**: sofort die nächste Frage.
+
+Weitere Regeln: kurze Sätze, alle 2-3 Sekunden etwas Neues im Bild, Gesicht in Großaufnahme, Farbwechsel (Blau, Orange, Rot, Grün), ein großes Schlagwort pro Szene, Schlussfrage an "du", letztes Bild passt wieder zum ersten.
+Bausteine in `lib/base.js`: `hiker`, `head`, `neon`, `storm`, `punch`. Schlagwörter müssen vor dem Szenenende erscheinen (Szenenlängen stehen in der Ausgabe von `audio`).
+Theorien immer als Theorien erzählen, unbelegte Zahlen weglassen. Von fremden Videos nur die Machart übernehmen.
