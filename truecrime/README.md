@@ -95,3 +95,10 @@ Bildhinweise (Atem, Spange) müssen vor und nach dem Wendepunkt in jeder Szene s
 
 ## Skripte vom Nutzer (Vorbild: Folge 8)
 Der Nutzer schreibt auch selbst Skripte. Möglichst wortgleich übernehmen, nur "sagt sie" streichen, wenn die Figur eine eigene Stimme hat. Aufbau, der ihm gefällt: Verdächtige mit je einer Aussage, die sich verrät, eine vierte Lösung, die niemand nennt, Frage am Schluss. `"telefon": ["szene"]` in `voice.json` gibt Telefonklang.
+
+## Serie "In dieser Stadt ..." in 3D (Vorbild: Folge 9)
+Eigene Reihe neben den Krimirätseln, Trendvorlage des Nutzers: @jexario (13,9 Mio.). Nur die Machart übernehmen (3D, leuchtende Farben bei Nacht, bewegte Kamera, ein bis zwei Wörter groß in Gelb), nie Figuren oder Texte.
+- Beginnt `scenes.js` mit `// 3D`, lädt `build.sh` three.js und `lib/drei.js` (Maschen-Material `wolle`, `puppe`, `faden`, `welt`, `dreh`, `kam`, `bild`). `setup.sh` baut `three-bundle.js`.
+- Aufbau: eine unmögliche Regel im ersten Satz, danach Folgen dieser Regel, die immer unheimlicher werden, zum Schluss eine Wendung, die die Regel umdreht. Keine Frage im Video, die Frage kommt in die Beschreibung.
+- Aufribbeln und Stricken über Schnittebenen (`clip`). Ein Leitmotiv (roter Faden) in jeder Einstellung.
+- Einzelne Bilder vorab prüfen, besonders Hände und einzelne Körperteile. Das volle Rendern dauert deutlich länger als in 2D, deshalb im Hintergrund starten.
