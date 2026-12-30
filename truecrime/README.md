@@ -79,3 +79,6 @@ Nutzerkritik an Folge 5: Der Punkt des Videos und die Frage waren nicht verstän
 ## Stimmen für Figuren (ab Folge 7)
 Dritter Wert einer Zeile = Sprecher: 5 Erzähler, 1 Mama, 7 Tom, 3 Lena, 9 das Wesen. In `voice.json`: `"hall": [9]` nur für diese Stimme, `"tief": {"9": 0.74}` macht sie tiefer und langsamer.
 Bildhinweise (Atem, Spange) müssen vor und nach dem Wendepunkt in jeder Szene stimmen, sonst ist das Rätsel unfair.
+
+## Logik-Check vor dem Rendern (Nutzerkritik an Folge 7)
+Übernatürliche Regeln immer im ersten Satz aussprechen. Danach die Geschichte als Kette lesen: Jeder Satz muss mit "deshalb" oder "aber" an den vorherigen anschließen. Wer nur den Text kennt, muss wissen: Was ist passiert, wer ist wo, was genau soll ich entscheiden? Bleibt eine Lücke, den Text ändern, nicht auf das Bild hoffen.
