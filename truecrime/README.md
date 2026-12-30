@@ -22,4 +22,10 @@ Auslöser: Der Nutzer schreibt „Neues Video“. Dann diese Schritte abarbeiten
 Vorlieben: Stimme klar im Vordergrund, Effekte leise, Musik wie in Folge 2, verständliche Geschichte vor Kürze, kein Budget.
 Videos liegen wegen ihrer Größe nicht im Git. Folge 1 ist im alten Stil und nur als Archiv dabei.
 
-Lizenzen: Stimme Thorsten (CC0), Schriften Anton (OFL) und Special Elite (Apache 2.0), Musik selbst erzeugt.
+## Neuer Stil (Test in `folgen/stilprobe`, Freigabe durch den Nutzer steht noch aus)
+Der Nutzer fand Thorsten einschläfernd. Aus einem viralen Referenzvideo übernommen: leuchtende Figur auf fast schwarzem Grund,
+eine durchgehende Welt mit Kamerafahrt statt harter Schnitte, „Du“-Ansprache, sehr kurze Pausen, kleine Untertitel, Rot/Gold nur als
+Akzent, große Schlusszeile. Eigenes Merkmal: Streifen und Auge der Figur. `const STYLE={fluss,klein,akzent}` in `scenes.js`,
+Stimme über `voice.json` (Supertonic, `sid` 5 = lebendigste Männerstimme; 7 und 8 = tiefer; 1 = Frau).
+
+Lizenzen: Supertonic (Lizenzdatei im Paket: MIT); Stimme Thorsten (CC0), Schriften Anton (OFL) und Special Elite (Apache 2.0), Musik selbst erzeugt.
