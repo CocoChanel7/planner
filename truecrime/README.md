@@ -73,3 +73,5 @@ Nutzerkritik an Folge 5: Der Punkt des Videos und die Frage waren nicht verstän
 - `horror(S, [Gefahr-Szenen])` legt Korn, dunkle Ränder und rotes Pulsieren darüber, `fratze(...)` ist die wiederkehrende Figur "Der Grinser".
 - Kalte, schmutzige Farben (Grüngrau, fahles Gelb), mitlaufende Uhr, Lage wird stetig schlimmer, einmal komplette Dunkelheit, Stille kurz vor dem Schreckmoment ganz am Ende.
 - Kein Blut, keine Verletzungen. `"hall": true` gibt der zweiten Stimme Raumhall.
+- Nutzer: "noch härter" ist erwünscht (Blitz mit Gesicht hinter dem Zuschauer, Finger an der Tür, Angriff am Schluss), weiterhin ohne Blut.
+- Hinweise: höchstens drei, klein eingeblendet. Jeder muss für sich etwas beweisen. Vorbild ist der Test in `06-mama`: Beide antworten richtig, aber die Frage wurde nur laut gestellt, also hört der Schreiber mit.

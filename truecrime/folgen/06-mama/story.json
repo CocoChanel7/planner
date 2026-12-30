@@ -31,8 +31,8 @@
 "id": "msg",
 "lines": [
 [
-"Eine Nachricht von Mama. In zehn Minuten bin ich zu Hause. Bleib in deinem Zimmer.",
-"Eine *Nachricht* von Mama. „In *zehn Minuten* bin ich zu Hause. Bleib in deinem *Zimmer*.“"
+"Eine Nachricht von Mama. Ich fahre jetzt erst los. Bleib in deinem Zimmer.",
+"Eine *Nachricht* von Mama. „Ich fahre jetzt *erst los*. Bleib in deinem *Zimmer*.“"
 ]
 ]
 },
@@ -58,8 +58,8 @@
 "id": "risk",
 "lines": [
 [
-"Liegst du falsch, läufst du einem Mörder direkt in die Arme. Aber es gibt vier Hinweise.",
-"Liegst du *falsch*, läufst du einem *Mörder* direkt in die Arme. Aber es gibt *vier Hinweise*."
+"Liegst du falsch, läufst du einem Mörder direkt in die Arme. Achte auf drei Hinweise.",
+"Liegst du *falsch*, läufst du einem *Mörder* direkt in die Arme. Achte auf *drei Hinweise*."
 ]
 ]
 },
@@ -67,8 +67,8 @@
 "id": "c1",
 "lines": [
 [
-"Der erste Hinweis. Du schaust in den Flur. Da stehen Mamas Schuhe. Sie sind noch nass.",
-"Der *erste* Hinweis. Du schaust in den Flur. Da stehen Mamas *Schuhe*. Sie sind noch *nass*."
+"Du schaust leise in den Flur. Da stehen Mamas Schuhe. Sie sind nass vom Regen.",
+"Du schaust leise in den Flur. Da stehen Mamas *Schuhe*. Sie sind *nass* vom Regen."
 ]
 ]
 },
@@ -76,12 +76,21 @@
 "id": "c2",
 "lines": [
 [
-"Der zweite Hinweis. Noch eine Nachricht. Geh nicht in die Küche! Ich bin das nicht.",
-"Der *zweite* Hinweis. Noch eine Nachricht. „Geh *nicht* in die Küche! Ich bin das *nicht*.“"
+"Du willst beide testen. Du rufst laut in die Küche. Wie hieß unser erster Hund?",
+"Du willst *beide* testen. Du rufst *laut* in die Küche. „Wie hieß unser erster *Hund*?“"
 ],
 [
-"Aber von der Stimme hast du gar nichts geschrieben.",
-"Aber von der *Stimme* hast du gar nichts geschrieben."
+"Das war doch Bruno.",
+"„Das war doch *Bruno*.“",
+1
+],
+[
+"Richtig. Da vibriert dein Handy. Mama schreibt dir: Bruno.",
+"Richtig. Da vibriert dein *Handy*. Mama schreibt dir: „*Bruno*.“"
+],
+[
+"Beide wissen es. Aber wen hast du eigentlich gefragt?",
+"*Beide* wissen es. Aber *wen* hast du eigentlich gefragt?"
 ]
 ]
 },
@@ -98,17 +107,8 @@
 "id": "c3",
 "lines": [
 [
-"Der dritte Hinweis. Was genau hat die Stimme gesucht?",
-"Der *dritte* Hinweis. *Was* genau hat die Stimme *gesucht*?"
-]
-]
-},
-{
-"id": "c4",
-"lines": [
-[
-"Und der letzte Hinweis. Dein Schrank leuchtet. Immer dann, wenn Mama dir schreibt.",
-"Und der *letzte* Hinweis. Dein *Schrank* leuchtet. Immer dann, wenn Mama dir *schreibt*."
+"Nur dein Handy leuchtet noch. Und hinter dir ein zweites Licht.",
+"Nur dein *Handy* leuchtet noch. Und hinter dir ein *zweites Licht*."
 ]
 ]
 },
@@ -125,8 +125,8 @@
 "id": "end",
 "lines": [
 [
-"Schreib es jetzt in die Kommentare. Aber schnell! Die Schranktür geht gerade auf.",
-"Schreib *A oder B* in die Kommentare. Aber *schnell*! Die *Schranktür* geht gerade auf."
+"Schreib es jetzt in die Kommentare. Aber schnell! Hinter dir geht gerade eine Tür auf.",
+"Schreib *A oder B* in die Kommentare. Aber *schnell*! Hinter dir geht gerade eine *Tür* auf."
 ]
 ]
 }
