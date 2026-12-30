@@ -22,6 +22,16 @@ Auslöser: Der Nutzer schreibt „Neues Video“. Dann diese Schritte abarbeiten
 Vorlieben: Stimme klar im Vordergrund, Effekte leise, Musik wie in Folge 2, verständliche Geschichte vor Kürze, kein Budget.
 Videos liegen wegen ihrer Größe nicht im Git. Folge 1 ist im alten Stil und nur als Archiv dabei.
 
+## REFERENZ: Folge 8 "Wer tötete Viktor Brandt?" (Vorgabe des Nutzers für alle weiteren Folgen)
+Neue Folgen beginnen als Kopie von `folgen/08-viktor-brandt`. Bei Widerspruch gilt dieser Abschnitt vor allen älteren Regeln unten.
+1. **Aufbau (70 bis 80 s):** schockierender Satz einer Figur, Uhrzeit und Ort, Tat, zwei bis drei Spuren am Tatort, drei Verdächtige mit je einer Aussage, scheinbares Ende, Wendung ("Dann geht oben das Licht an"), eine klare Frage.
+2. **Rätsel:** Die Lösung ist jemand oder etwas, das niemand nennt. Jede Aussage enthält beiläufig einen Beweis. Hinweise nicht nummerieren. Die Auflösung kommt nicht ins Video, sondern nur an den Nutzer, dazu ein Text zum Anpinnen.
+3. **Beweisprobe:** Vor dem Bauen eine Liste "Hinweis -> was er beweist". Die Hinweise müssen zusammen genau eine Person ergeben, nicht nur "irgendjemand". Zahlen (Teller, Finger, Kinder) in Text und Bild prüfen.
+4. **Text:** kurze Hauptsätze, konkrete Dinge statt Gefühle, kein "sagt sie".
+5. **Bild:** Horror-Look, Einblendung oben (2 bis 3 Wörter), Untertitel, Uhr, jeder Hinweis groß im Bild, neues Bild etwa alle 2 bis 3 Sekunden.
+6. **Ton:** Erzähler 5, jede Figur eigene Stimme, Stimme klar vorn, Stille vor der Wendung, ein Schreckmoment ganz am Schluss.
+7. **Ablauf:** erst Skript mit Auflösung und Beweisliste zeigen, nach Freigabe das Video bauen.
+
 ## Neuer Stil (Test in `folgen/stilprobe`, Freigabe durch den Nutzer steht noch aus)
 Der Nutzer fand Thorsten einschläfernd. Aus einem viralen Referenzvideo übernommen: leuchtende Figur auf fast schwarzem Grund,
 eine durchgehende Welt mit Kamerafahrt statt harter Schnitte, „Du“-Ansprache, sehr kurze Pausen, kleine Untertitel, Rot/Gold nur als
