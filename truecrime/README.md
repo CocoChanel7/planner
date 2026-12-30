@@ -54,3 +54,8 @@ Der Nutzer möchte neben echten Fällen auch erfundene Geschichten zum Miträtse
 - Bausteine: unheimliche Regel im ersten Satz, Ich- oder Du-Erzähler, versteckte Hinweise ab Sekunde 1, Wendung nach etwa zwei Dritteln, Ende führt zum ersten Satz zurück, Frage zum Schluss.
 - Hinweise und Auflösung müssen logisch zusammenpassen; Auflösung nicht in die Caption schreiben.
 - Aufnahmen werden in `.cache/saetze` gespeichert, Änderungen am Bild kosten keine neue Sprachzeit.
+
+## Hook-Regeln (aus vom Nutzer geschickten Beispielen)
+- Erster Satz trifft etwas, das der Zuschauer von sich kennt (allein zu Hause, nachts im Aufzug, Klopfen an der Tür), und lässt die Antwort offen. Keine Begrüßung.
+- Auflösung (Payoff) erst spät, letzter Satz führt zum ersten zurück.
+- Nächstes Format zum Testen: Du-Perspektive, mitlaufender Countdown, viele Gesichter in Großaufnahme, falsches Detail zum Entdecken, am Ende Entscheidung A oder B.
