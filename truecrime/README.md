@@ -102,3 +102,9 @@ Eigene Reihe neben den Krimirätseln, Trendvorlage des Nutzers: @jexario (13,9 M
 - Aufbau: eine unmögliche Regel im ersten Satz, danach Folgen dieser Regel, die immer unheimlicher werden, zum Schluss eine Wendung, die die Regel umdreht. Keine Frage im Video, die Frage kommt in die Beschreibung.
 - Aufribbeln und Stricken über Schnittebenen (`clip`). Ein Leitmotiv (roter Faden) in jeder Einstellung.
 - Einzelne Bilder vorab prüfen, besonders Hände und einzelne Körperteile. Das volle Rendern dauert deutlich länger als in 2D, deshalb im Hintergrund starten.
+
+## Echte Fälle in 3D (Vorbild: Folge 10)
+Dunkle Modellwelt, eine leuchtend orange Figur ohne Gesicht (`mensch`, `lauf`, `sitz` in `folgen/10-lars-mittank/scenes.js`), alle anderen blau. Keine Schockmomente, keine erfundenen Täter oder Zitate.
+- Nur erzählen, was mehrere Quellen stützen. Widersprüchliches weglassen oder vorsichtig formulieren, Theorien als Fragen.
+- Nachgebaute Kamerabilder mit "NACHGESTELLT" kennzeichnen. Nichts zeigen, was Trauer andeutet, solange jemand vermisst wird.
+- Bei Vermissten endet das Video mit dem Polizeikontakt, der auch in die Beschreibung gehört.
