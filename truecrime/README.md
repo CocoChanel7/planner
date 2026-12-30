@@ -82,3 +82,6 @@ Bildhinweise (Atem, Spange) müssen vor und nach dem Wendepunkt in jeder Szene s
 
 ## Logik-Check vor dem Rendern (Nutzerkritik an Folge 7)
 Übernatürliche Regeln immer im ersten Satz aussprechen. Danach die Geschichte als Kette lesen: Jeder Satz muss mit "deshalb" oder "aber" an den vorherigen anschließen. Wer nur den Text kennt, muss wissen: Was ist passiert, wer ist wo, was genau soll ich entscheiden? Bleibt eine Lücke, den Text ändern, nicht auf das Bild hoffen.
+
+## Skripte vom Nutzer (Vorbild: Folge 8)
+Der Nutzer schreibt auch selbst Skripte. Möglichst wortgleich übernehmen, nur "sagt sie" streichen, wenn die Figur eine eigene Stimme hat. Aufbau, der ihm gefällt: Verdächtige mit je einer Aussage, die sich verrät, eine vierte Lösung, die niemand nennt, Frage am Schluss. `"telefon": ["szene"]` in `voice.json` gibt Telefonklang.
