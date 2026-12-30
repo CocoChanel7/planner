@@ -50,8 +50,10 @@ def bauen(V):
     cur=.2;out=[];sc=[]
     for i,s in enumerate(S):
         o=dict(id=s['id'],t0=cur if i else 0,caps=[],lines=[])
-        for (j,l,say,show,_),(n,x,sr,e,h,r,f) in zip(P,A):
+        for (j,l,say,show,z),(n,x,sr,e,h,r,f) in zip(P,A):
             if j!=i:continue
+            if z is not None and V.get('hall'):
+                w=np.random.default_rng(1).normal(size=int(1.1*sr))*np.exp(-np.arange(int(1.1*sr))/sr*7);y=np.convolve(np.pad(x,(0,len(w))),w)[:len(x)+len(w)];x=(.8*np.pad(x,(0,len(w)))+.13*y/abs(y).max()).astype(np.float32);x*=.8/abs(x).max()
             if l==len(o['lines']):o['lines'].append(dict(t0=cur))
             o['caps'].append(dict(t0=cur,t1=cur+len(x)/sr,text=show));out.append((int(cur*sr),x));cur+=len(x)/sr+V['pause'][say[-1]]
             if e:print('PRUEFEN',s['id'],'|',say,'->',h)

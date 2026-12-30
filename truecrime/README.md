@@ -67,3 +67,9 @@ Nutzerkritik an Folge 5: Der Punkt des Videos und die Frage waren nicht verstän
 - Alle Hinweise müssen auf dieselbe Antwort führen. Das Ende darf offen bleiben, die Lösung gehört nicht in Video oder Caption.
 - Zweite Stimme: dritter Wert in einer Textzeile, z. B. `1` für die Frauenstimme.
 - Gesamtlänge über 62 Sekunden halten.
+
+## Horror-Look (ab Folge 6, Version 2)
+- Nutzerwunsch: dramatischer und gruseliger. Kein Text "Fiktive Geschichte" im Video, das schreibt der Nutzer in die Caption (in der Caption-Vorlage immer mitliefern).
+- `horror(S, [Gefahr-Szenen])` legt Korn, dunkle Ränder und rotes Pulsieren darüber, `fratze(...)` ist die wiederkehrende Figur "Der Grinser".
+- Kalte, schmutzige Farben (Grüngrau, fahles Gelb), mitlaufende Uhr, Lage wird stetig schlimmer, einmal komplette Dunkelheit, Stille kurz vor dem Schreckmoment ganz am Ende.
+- Kein Blut, keine Verletzungen. `"hall": true` gibt der zweiten Stimme Raumhall.

@@ -3,8 +3,8 @@
 "id": "hook",
 "lines": [
 [
-"Du denkst, du bist allein zu Hause. Da ruft deine Mutter aus der Küche.",
-"Du denkst, du bist *allein* zu Hause. Da ruft deine Mutter aus der *Küche*."
+"Drei Uhr nachts. Du bist allein zu Hause. Da ruft deine Mutter aus der Küche.",
+"*Drei Uhr* nachts. Du bist *allein* zu Hause. Da ruft deine Mutter aus der *Küche*."
 ]
 ]
 },
@@ -22,8 +22,8 @@
 "id": "up",
 "lines": [
 [
-"Du stehst auf. Da leuchtet dein Handy.",
-"Du stehst auf. Da leuchtet *dein* Handy."
+"Aber Mama arbeitet heute Nacht. Da leuchtet dein Handy.",
+"Aber Mama *arbeitet* heute Nacht. Da leuchtet *dein* Handy."
 ]
 ]
 },
@@ -40,8 +40,8 @@
 "id": "who",
 "lines": [
 [
-"Moment. Wer ist dann in der Küche?",
-"Moment. *Wer* ist dann in der Küche?"
+"Moment. Wer steht dann in der Küche?",
+"Moment. *Wer* steht dann in der Küche?"
 ]
 ]
 },
@@ -58,8 +58,8 @@
 "id": "risk",
 "lines": [
 [
-"Liegst du falsch, läufst du einem Fremden direkt in die Arme. Aber es gibt vier Hinweise.",
-"Liegst du *falsch*, läufst du einem *Fremden* direkt in die Arme. Aber es gibt *vier Hinweise*."
+"Liegst du falsch, läufst du einem Mörder direkt in die Arme. Aber es gibt vier Hinweise.",
+"Liegst du *falsch*, läufst du einem *Mörder* direkt in die Arme. Aber es gibt *vier Hinweise*."
 ]
 ]
 },
@@ -82,6 +82,15 @@
 [
 "Aber von der Stimme hast du gar nichts geschrieben.",
 "Aber von der *Stimme* hast du gar nichts geschrieben."
+]
+]
+},
+{
+"id": "dark",
+"lines": [
+[
+"Plötzlich geht das Licht aus. Jemand atmet. Ganz nah bei dir.",
+"Plötzlich geht das *Licht* aus. Jemand *atmet*. *Ganz nah* bei dir."
 ]
 ]
 },
