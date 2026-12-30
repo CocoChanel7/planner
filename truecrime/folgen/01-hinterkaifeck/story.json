@@ -1,0 +1,15 @@
+[
+{"id":"hook","gap":0.35,"lines":[["Sechs Tote.","Sechs *Tote*."],["Und ihr Mörder blieb wohl noch tagelang auf dem Hof.","Und ihr *Mörder* blieb wohl noch *tagelang* auf dem Hof."]]},
+{"id":"wide","gap":0.35,"lines":[["Bayern, März neunzehnhundert zweiundzwanzig.","Bayern, März *1922*."],["Der einsame Hof Hinterkaifeck.","Der einsame Hof *Hinterkaifeck*."]]},
+{"id":"tracks","gap":0.4,"lines":[["Bauer Andreas Gruber entdeckt Fußspuren im Schnee.","Bauer Andreas Gruber entdeckt *Fußspuren* im Schnee."],["Sie führen zum Hof.","Sie führen *zum* Hof."],["Aber keine führt zurück.","Aber *keine* führt *zurück*."]]},
+{"id":"attic","gap":0.3,"lines":[["Dann: Geräusche auf dem Dachboden.","Dann: *Geräusche* auf dem Dachboden."]]},
+{"id":"key","gap":0.4,"lines":[["Und ein Hausschlüssel verschwindet.","Und ein *Hausschlüssel* verschwindet."]]},
+{"id":"maid","gap":0.4,"lines":[["Am einunddreißigsten März kommt eine neue Magd an.","Am *31. März* kommt eine neue Magd an."],["Es ist ihr erster Tag.","Es ist ihr *erster* Tag."],["Und ihre letzte Nacht.","Und ihre *letzte* Nacht."]]},
+{"id":"night","gap":0.8,"lines":[["In dieser Nacht werden alle sechs Bewohner getötet.","In dieser Nacht werden *alle sechs* Bewohner getötet."]]},
+{"id":"smoke","gap":0.3,"lines":[["Doch in den Tagen danach soll Rauch aus dem Kamin gestiegen sein.","Doch in den Tagen danach soll *Rauch* aus dem Kamin gestiegen sein."]]},
+{"id":"barn","gap":0.45,"lines":[["Und jemand versorgt die Tiere im Stall.","Und *jemand* versorgt die Tiere im Stall."]]},
+{"id":"door","gap":0.45,"lines":[["Erst am vierten April sehen Nachbarn nach.","Erst am *4. April* sehen Nachbarn nach."],["Und finden die Toten.","Und finden die *Toten*."]]},
+{"id":"floor","gap":0.45,"lines":[["Ein Jahr später wird der Hof abgerissen.","Ein Jahr später wird der Hof *abgerissen*."],["Unter den Dielen des Dachbodens liegt eine blutige Hacke.","Unter den *Dielen* des Dachbodens liegt eine *blutige Hacke*."]]},
+{"id":"board","gap":0.45,"lines":[["Über hundert Verdächtige.","Über *100* Verdächtige."],["Kein Täter.","*Kein* Täter."],["Bis heute.","Bis *heute*."]]},
+{"id":"end","gap":0.6,"lines":[["Wer war auf dem Dachboden?","*Wer* war auf dem Dachboden?"],["Schreib deine Theorie in die Kommentare.","Schreib deine *Theorie* in die Kommentare."]]}
+]

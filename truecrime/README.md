@@ -1,0 +1,25 @@
+# True-Crime-Kanal: Produktionsanleitung
+
+Auslöser: Der Nutzer schreibt „Neues Video“. Dann diese Schritte abarbeiten.
+
+1. **Vorbereiten:** `./setup.sh` (nur in einer neuen Umgebung).
+2. **Fall wählen:** `faelle.json` lesen, nichts aus `fertig` wiederholen. `python3 viral/viral.py` vergleicht YouTube-Aufrufe
+   (braucht `www.youtube.com` in den Netzwerk-Einstellungen), `python3 viral/style.py <videoId>…` zeigt Kapitel und meistgesehene
+   Stellen. Wenige Abfragen; blockt YouTube, die letzten Werte nutzen. Nur Muster übernehmen, nie fremde Texte oder Bilder.
+3. **Fakten prüfen:** mindestens zwei Websuchen. Umstrittenes im Text als umstritten kennzeichnen. Bevorzugt historische Fälle,
+   keine lebenden Privatpersonen als Täter darstellen, keine blutigen Szenen.
+4. **Skript** `folgen/NN-name/story.json`: 60–110 s. Pro Zeile `[Sprechtext, Untertitel]`, `*rot*` markiert Wörter.
+   Aufbau: stärkster Moment zuerst → wer/wo/wann → Plan → Tat → Wendung → Ermittlung → neue Spur → offene Frage.
+   Jeder Satz folgt aus dem vorigen. Kurze Sätze. Englische Namen lautmalerisch schreiben (z. B. „Frenk Morriss“).
+5. **Szenen** `scenes.js`: `const HIT=[…]` (Kamerawackeln) und `const S={id(t,p){…}}`, t = Sekunden, p = 0–1.
+   Bausteine stehen in `lib/base.js` und den älteren Folgen. Fläche 1080×1920, Untertitel bei y≈1405, Wichtiges zwischen y 200 und 1250.
+6. **Ton** `music.py` ist optional, sonst `lib/music_default.py`.
+7. **Bauen:** `./build.sh NN-name audio`, dann `test` (Bildübersicht `sheet.jpg` ansehen), dann `video`
+   (rendert parallel, mischt, hört per Spracherkennung gegen, `sheet2.jpg` ansehen).
+8. **Abgeben:** MP4 schicken, dazu Caption, 4–5 Hashtags, Quellen und unsichere Punkte. `faelle.json` ergänzen, committen.
+   An das KI-Label bei TikTok erinnern.
+
+Vorlieben: Stimme klar im Vordergrund, Effekte leise, Musik wie in Folge 2, verständliche Geschichte vor Kürze, kein Budget.
+Videos liegen wegen ihrer Größe nicht im Git. Folge 1 ist im alten Stil und nur als Archiv dabei.
+
+Lizenzen: Stimme Thorsten (CC0), Schriften Anton (OFL) und Special Elite (Apache 2.0), Musik selbst erzeugt.
