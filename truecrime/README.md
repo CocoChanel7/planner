@@ -75,3 +75,7 @@ Nutzerkritik an Folge 5: Der Punkt des Videos und die Frage waren nicht verstän
 - Kein Blut, keine Verletzungen. `"hall": true` gibt der zweiten Stimme Raumhall.
 - Nutzer: "noch härter" ist erwünscht (Blitz mit Gesicht hinter dem Zuschauer, Finger an der Tür, Angriff am Schluss), weiterhin ohne Blut.
 - Hinweise: höchstens drei, klein eingeblendet. Jeder muss für sich etwas beweisen. Vorbild ist der Test in `06-mama`: Beide antworten richtig, aber die Frage wurde nur laut gestellt, also hört der Schreiber mit.
+
+## Stimmen für Figuren (ab Folge 7)
+Dritter Wert einer Zeile = Sprecher: 5 Erzähler, 1 Mama, 7 Tom, 3 Lena, 9 das Wesen. In `voice.json`: `"hall": [9]` nur für diese Stimme, `"tief": {"9": 0.74}` macht sie tiefer und langsamer.
+Bildhinweise (Atem, Spange) müssen vor und nach dem Wendepunkt in jeder Szene stimmen, sonst ist das Rätsel unfair.

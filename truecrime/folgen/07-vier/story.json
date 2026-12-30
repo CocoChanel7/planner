@@ -1,0 +1,15 @@
+[
+{"id":"hook","lines":[["Ihr seid zu dritt in einer Hütte im Wald. Plötzlich geht das Licht aus.","Ihr seid *zu dritt* in einer Hütte im *Wald*. Plötzlich geht das *Licht* aus."]]},
+{"id":"zahl","lines":[["Ihr zählt im Dunkeln durch. Eins.","Ihr *zählt* im Dunkeln durch. *Eins*."],["Zwei.","*Zwei*.",7],["Drei.","*Drei*.",3],["Vier.","*Vier*.",9]]},
+{"id":"nur","lines":[["Aber ihr seid nur zu dritt.","Aber ihr seid *nur zu dritt*."]]},
+{"id":"licht","lines":[["Tom macht das Licht wieder an. Du siehst Tom. Du siehst Lena. Sonst ist niemand hier.","*Tom* macht das Licht wieder an. Du siehst *Tom*. Du siehst *Lena*. Sonst ist *niemand* hier."]]},
+{"id":"klopf","lines":[["Dann klopft es. Von unten. Direkt unter dem Boden.","Dann *klopft* es. Von *unten*. Direkt unter dem *Boden*."]]},
+{"id":"ask","lines":[["Im Dunkeln wurde einer von beiden ausgetauscht. Ist es Tom? Oder ist es Lena?","Im Dunkeln wurde einer von beiden *ausgetauscht*. Ist es *Tom*? Oder ist es *Lena*?"]]},
+{"id":"risk","lines":[["Vertraust du dem Falschen, findet dich niemand mehr. Achte auf drei Hinweise.","Vertraust du dem *Falschen*, findet dich *niemand* mehr. Achte auf *drei Hinweise*."]]},
+{"id":"c1","lines":[["In der Hütte ist es eiskalt. Man kann sogar den Atem sehen. Aber auch wirklich bei jedem?","In der Hütte ist es *eiskalt*. Man kann sogar den *Atem* sehen. Aber auch wirklich bei *jedem*?"]]},
+{"id":"c2","lines":[["Das Klopfen wird lauter. Tom zittert.","Das Klopfen wird *lauter*. Tom *zittert*."],["Macht die Klappe nicht auf!","Macht die *Klappe* nicht auf!",7],["Da flüstert es von unten. Tom, hilf mir! Wer würde so nach Hilfe rufen?","Da *flüstert* es von unten. *Tom*, hilf mir! *Wer* würde so nach Hilfe rufen?"]]},
+{"id":"c3","lines":[["Schau dir beide ganz genau an. Bei einem ist etwas anders als am Anfang.","Schau dir *beide* ganz genau an. Bei einem ist etwas *anders* als am Anfang."]]},
+{"id":"dark","lines":[["Das Licht geht wieder aus. Jemand nimmt deine Hand. Die Finger sind eiskalt.","Das *Licht* geht wieder aus. Jemand nimmt deine *Hand*. Die Finger sind *eiskalt*."]]},
+{"id":"wahl","lines":[["Also, wer ist nicht mehr dein Freund? Ist es Tom? Oder ist es Lena?","Also, wer ist *nicht mehr* dein Freund? Ist es *Tom*? Oder ist es *Lena*?"]]},
+{"id":"end","lines":[["Schreib es in die Kommentare. Aber schnell! Es zählt schon wieder.","Schreib es in die *Kommentare*. Aber *schnell*! Es *zählt* schon wieder."],["Eins. Zwei. Drei.","*Eins*. *Zwei*. *Drei*.",9]]}
+]
