@@ -1,0 +1,124 @@
+[
+{
+"id": "hook",
+"lines": [
+[
+"Du denkst, du bist allein zu Hause. Da ruft deine Mutter aus der Küche.",
+"Du denkst, du bist *allein* zu Hause. Da ruft deine Mutter aus der *Küche*."
+]
+]
+},
+{
+"id": "voice",
+"lines": [
+[
+"Schatz, hast du mein Handy gesehen?",
+"„Schatz, hast du mein *Handy* gesehen?“",
+1
+]
+]
+},
+{
+"id": "up",
+"lines": [
+[
+"Du stehst auf. Da leuchtet dein Handy.",
+"Du stehst auf. Da leuchtet *dein* Handy."
+]
+]
+},
+{
+"id": "msg",
+"lines": [
+[
+"Eine Nachricht von Mama. In zehn Minuten bin ich zu Hause. Bleib in deinem Zimmer.",
+"Eine *Nachricht* von Mama. „In *zehn Minuten* bin ich zu Hause. Bleib in deinem *Zimmer*.“"
+]
+]
+},
+{
+"id": "who",
+"lines": [
+[
+"Moment. Wer ist dann in der Küche?",
+"Moment. *Wer* ist dann in der Küche?"
+]
+]
+},
+{
+"id": "ask",
+"lines": [
+[
+"Nur eine von beiden ist deine echte Mutter. Die Stimme in der Küche? Oder die Nachricht auf dem Handy?",
+"Nur *eine* von beiden ist deine *echte* Mutter. Die *Stimme* in der Küche? Oder die *Nachricht* auf dem Handy?"
+]
+]
+},
+{
+"id": "risk",
+"lines": [
+[
+"Liegst du falsch, läufst du einem Fremden direkt in die Arme. Aber es gibt vier Hinweise.",
+"Liegst du *falsch*, läufst du einem *Fremden* direkt in die Arme. Aber es gibt *vier Hinweise*."
+]
+]
+},
+{
+"id": "c1",
+"lines": [
+[
+"Der erste Hinweis. Du schaust in den Flur. Da stehen Mamas Schuhe. Sie sind noch nass.",
+"Der *erste* Hinweis. Du schaust in den Flur. Da stehen Mamas *Schuhe*. Sie sind noch *nass*."
+]
+]
+},
+{
+"id": "c2",
+"lines": [
+[
+"Der zweite Hinweis. Noch eine Nachricht. Geh nicht in die Küche! Ich bin das nicht.",
+"Der *zweite* Hinweis. Noch eine Nachricht. „Geh *nicht* in die Küche! Ich bin das *nicht*.“"
+],
+[
+"Aber von der Stimme hast du gar nichts geschrieben.",
+"Aber von der *Stimme* hast du gar nichts geschrieben."
+]
+]
+},
+{
+"id": "c3",
+"lines": [
+[
+"Der dritte Hinweis. Was genau hat die Stimme gesucht?",
+"Der *dritte* Hinweis. *Was* genau hat die Stimme *gesucht*?"
+]
+]
+},
+{
+"id": "c4",
+"lines": [
+[
+"Und der letzte Hinweis. Dein Schrank leuchtet. Immer dann, wenn Mama dir schreibt.",
+"Und der *letzte* Hinweis. Dein *Schrank* leuchtet. Immer dann, wenn Mama dir *schreibt*."
+]
+]
+},
+{
+"id": "wahl",
+"lines": [
+[
+"Also, wer ist deine echte Mutter? Antwort A: die Stimme in der Küche. Antwort B: die Nachricht auf dem Handy.",
+"Also: Wer ist deine *echte* Mutter? Antwort *A*: die Stimme in der Küche. Antwort *B*: die Nachricht auf dem Handy."
+]
+]
+},
+{
+"id": "end",
+"lines": [
+[
+"Schreib es jetzt in die Kommentare. Aber schnell! Die Schranktür geht gerade auf.",
+"Schreib *A oder B* in die Kommentare. Aber *schnell*! Die *Schranktür* geht gerade auf."
+]
+]
+}
+]

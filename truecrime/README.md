@@ -59,3 +59,11 @@ Der Nutzer möchte neben echten Fällen auch erfundene Geschichten zum Miträtse
 - Erster Satz trifft etwas, das der Zuschauer von sich kennt (allein zu Hause, nachts im Aufzug, Klopfen an der Tür), und lässt die Antwort offen. Keine Begrüßung.
 - Auflösung (Payoff) erst spät, letzter Satz führt zum ersten zurück.
 - Nächstes Format zum Testen: Du-Perspektive, mitlaufender Countdown, viele Gesichter in Großaufnahme, falsches Detail zum Entdecken, am Ende Entscheidung A oder B.
+
+## Rätselfolgen: klare Frage (Pflicht ab Folge 6)
+Nutzerkritik an Folge 5: Der Punkt des Videos und die Frage waren nicht verständlich. Vorlage ist jetzt `folgen/06-mama`.
+- Genau EINE Frage mit Antwort A oder B. Sie steht spätestens nach 20 Sekunden wörtlich im Video und wird am Ende genauso wiederholt.
+- Sagen, was bei einer falschen Antwort passiert. Hinweise zählen und einblenden (HINWEIS 1 ...), jeder in einem Satz verständlich.
+- Alle Hinweise müssen auf dieselbe Antwort führen. Das Ende darf offen bleiben, die Lösung gehört nicht in Video oder Caption.
+- Zweite Stimme: dritter Wert in einer Textzeile, z. B. `1` für die Frauenstimme.
+- Gesamtlänge über 62 Sekunden halten.

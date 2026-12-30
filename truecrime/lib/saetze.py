@@ -27,14 +27,15 @@ def init(V):
     global t,R,G;G=V;d=os.environ['SUPER_DIR']+'/';a=os.environ['ASR_DIR']+'/small-'
     t=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(*[d+f for f in('duration_predictor.int8.onnx','text_encoder.int8.onnx','vector_estimator.int8.onnx','vocoder.int8.onnx','tts.json','unicode_indexer.bin','voice.bin')]),num_threads=1)))
     R=so.OfflineRecognizer.from_whisper(encoder=a+'encoder.int8.onnx',decoder=a+'decoder.int8.onnx',tokens=a+'tokens.txt',language='de',num_threads=1)
-def satz(s):
+def satz(a):
+    s,sid=a;sid=G['sid'] if sid is None else sid
     v=s
     for a,b in DICT.items():v=re.sub(r'\b'+a+r'\b',b,v)
-    import hashlib;K=H+'/../.cache/saetze/';os.makedirs(K,exist_ok=True);K+=hashlib.md5(f"{v}|{G['sid']}|{G['speed']}".encode()).hexdigest()+'.pkl'
+    import hashlib;K=H+'/../.cache/saetze/';os.makedirs(K,exist_ok=True);K+=hashlib.md5(f"{v}|{sid}|{G['speed']}".encode()).hexdigest()+'.pkl'
     if os.path.exists(K):return pickle.load(open(K,'rb'))
     best=None
     for k in range(4):
-        c=so.GenerationConfig();c.sid=G['sid'];c.speed=G['speed'];c.num_steps=16;c.extra={'lang':'de'};g=t.generate(v,c)
+        c=so.GenerationConfig();c.sid=sid;c.speed=G['speed'];c.num_steps=16;c.extra={'lang':'de'};g=t.generate(v,c)
         x=np.array(g.samples,np.float32);sr=g.sample_rate;nz=np.where(abs(x)>.012)[0];x=x[max(0,nz[0]-300):nz[-1]+1500];x=x*(.8/abs(x).max())
         q=R.create_stream();q.accept_waveform(sr,np.concatenate([x,np.zeros(sr,np.float32)]));R.decode_stream(q);h=q.result.text.strip();e=lev(norm(s),norm(h))
         f=f0(x,sr);r=12*np.log2(np.percentile(f,90)/np.percentile(f,10)) if len(f)>5 else 0;fall=12*np.log2(np.median(f[-5:])/np.median(f)) if len(f)>5 else 0
@@ -44,12 +45,12 @@ def satz(s):
     pickle.dump(best,open(K,'wb'));return best
 def bauen(V):
     S=json.load(open('story.json'));sp=lambda x:[y.strip() for y in re.findall(r'[^.!?]+[.!?]+',x)]
-    P=[(i,l,a,b) for i,s in enumerate(S) for l,(u,w) in enumerate(s['lines']) for a,b in zip(sp(u),sp(w),strict=True)]
-    with Pool(4,init,(V,)) as p:A=p.map(satz,[q[2] for q in P],chunksize=1)
+    P=[(i,l,a,b,(m or [None])[0]) for i,s in enumerate(S) for l,(u,w,*m) in enumerate(s['lines']) for a,b in zip(sp(u),sp(w),strict=True)]
+    with Pool(4,init,(V,)) as p:A=p.map(satz,[(q[2],q[4]) for q in P],chunksize=1)
     cur=.2;out=[];sc=[]
     for i,s in enumerate(S):
         o=dict(id=s['id'],t0=cur if i else 0,caps=[],lines=[])
-        for (j,l,say,show),(n,x,sr,e,h,r,f) in zip(P,A):
+        for (j,l,say,show,_),(n,x,sr,e,h,r,f) in zip(P,A):
             if j!=i:continue
             if l==len(o['lines']):o['lines'].append(dict(t0=cur))
             o['caps'].append(dict(t0=cur,t1=cur+len(x)/sr,text=show));out.append((int(cur*sr),x));cur+=len(x)/sr+V['pause'][say[-1]]
