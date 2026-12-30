@@ -1,11 +1,12 @@
 # Spricht jeden Satz einzeln, laesst Spracherkennung gegenhoeren und nimmt die beste Aufnahme.
-import json,os,re,sys,numpy as np,sherpa_onnx as so,soundfile as sf
+import json,os,pickle,re,sys,numpy as np,sherpa_onnx as so,soundfile as sf
 from multiprocessing import Pool
 H=os.path.dirname(os.path.abspath(__file__));DICT=json.load(open(H+'/aussprache.json'))
 ZAHL={'fünfundzwanzig':'25','neunzehnhundertneunundfünfzig':'1959','zweitausendeinundzwanzig':'2021','eineinhalb':'1,5','kilometer':'km'}
 def norm(s):
     s=s.lower().replace('°c',' grad').replace('-25','minus 25')
     for a,b in ZAHL.items():s=s.replace(a,b)
+    for a,b in(('eins','1'),('zwei','2'),('drei','3'),('vier','4')):s=s.replace(a,b)
     return re.sub('[^a-zäöüß0-9]','',s)
 def lev(a,b):
     p=list(range(len(b)+1))
@@ -29,6 +30,8 @@ def init(V):
 def satz(s):
     v=s
     for a,b in DICT.items():v=re.sub(r'\b'+a+r'\b',b,v)
+    import hashlib;K=H+'/../.cache/saetze/';os.makedirs(K,exist_ok=True);K+=hashlib.md5(f"{v}|{G['sid']}|{G['speed']}".encode()).hexdigest()+'.pkl'
+    if os.path.exists(K):return pickle.load(open(K,'rb'))
     best=None
     for k in range(4):
         c=so.GenerationConfig();c.sid=G['sid'];c.speed=G['speed'];c.num_steps=16;c.extra={'lang':'de'};g=t.generate(v,c)
@@ -38,7 +41,7 @@ def satz(s):
         note=e*10-min(r,10)*.5+(max(0,fall+2) if s[-1]!='?' else 0)      # Aussprache zuerst, dann Lebendigkeit und fallendes Satzende
         if best is None or note<best[0]:best=(note,x,sr,e,h,r,fall)
         if e==0 and k>=1 and fall<-2:break
-    return best
+    pickle.dump(best,open(K,'wb'));return best
 def bauen(V):
     S=json.load(open('story.json'));sp=lambda x:[y.strip() for y in re.findall(r'[^.!?]+[.!?]+',x)]
     P=[(i,l,a,b) for i,s in enumerate(S) for l,(u,w) in enumerate(s['lines']) for a,b in zip(sp(u),sp(w),strict=True)]

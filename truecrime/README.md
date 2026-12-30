@@ -47,3 +47,10 @@ Nutzerkritik an Folge 4: Sätze ohne Punkte, falsche Aussprache ("bergab"). Desh
 - Gesprochener Text und Untertitel brauchen pro Zeile gleich viele Sätze.
 - Die Ausgabe von `audio` zeigt Szenenlänge und Satzstarts; Einblendungen danach ausrichten. Dauer: knapp 3 Minuten.
 - Miro, Dii und Pavoque nie verwenden (Lizenz verbietet kommerzielle Nutzung).
+
+## Fiktive Gruselgeschichten (ab Folge 5)
+Der Nutzer möchte neben echten Fällen auch erfundene Geschichten zum Miträtseln. Vorlage: `folgen/05-vierter-stock`.
+- Immer selbst erfinden, im Bild und in der Caption als "Fiktive Geschichte" kennzeichnen. Nie als echten Fall ausgeben.
+- Bausteine: unheimliche Regel im ersten Satz, Ich- oder Du-Erzähler, versteckte Hinweise ab Sekunde 1, Wendung nach etwa zwei Dritteln, Ende führt zum ersten Satz zurück, Frage zum Schluss.
+- Hinweise und Auflösung müssen logisch zusammenpassen; Auflösung nicht in die Caption schreiben.
+- Aufnahmen werden in `.cache/saetze` gespeichert, Änderungen am Bild kosten keine neue Sprachzeit.

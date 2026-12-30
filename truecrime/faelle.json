@@ -17,6 +17,11 @@
    "folge": "04-djatlow-pass",
    "fall": "Djatlow-Pass",
    "hinweis": "neuer Neon-Stil, Dopamin-Schleife"
+  },
+  {
+   "folge": "05-vierter-stock",
+   "fall": "Der vierte Stock (fiktiv)",
+   "hinweis": "Ich-Erzähler, drei Hinweise: leerer Spiegel, Kerze mit Foto, Zeitung"
   }
  ],
  "ideen": [
@@ -29,5 +34,8 @@
   "Flannan-Leuchtturm",
   "YOGTZE",
   "Somerton-Mann"
+ ],
+ "fiktiv_ideen": [
+  "Du-Perspektive mit laufender Uhr und Entscheidung A/B am Ende"
  ]
 }
