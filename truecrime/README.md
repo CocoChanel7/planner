@@ -40,3 +40,10 @@ Vorlage: `folgen/04-djatlow-pass`. Mehrere Schleifen hintereinander, jede aus vi
 Weitere Regeln: kurze Sätze, alle 2-3 Sekunden etwas Neues im Bild, Gesicht in Großaufnahme, Farbwechsel (Blau, Orange, Rot, Grün), ein großes Schlagwort pro Szene, Schlussfrage an "du", letztes Bild passt wieder zum ersten.
 Bausteine in `lib/base.js`: `hiker`, `head`, `neon`, `storm`, `punch`. Schlagwörter müssen vor dem Szenenende erscheinen (Szenenlängen stehen in der Ausgabe von `audio`).
 Theorien immer als Theorien erzählen, unbelegte Zahlen weglassen. Von fremden Videos nur die Machart übernehmen.
+
+## Stimme: Satz für Satz (Pflicht ab Folge 4)
+Nutzerkritik an Folge 4: Sätze ohne Punkte, falsche Aussprache ("bergab"). Deshalb `"saetze": true` in `voice.json`: `lib/saetze.py` spricht jeden Satz einzeln mit Pause, nimmt aus bis zu 4 Aufnahmen die sauberste und meldet Problemsätze mit `PRUEFEN`.
+- Jede `PRUEFEN`-Zeile ernst nehmen: Abweichungen sind meist echte Aussprachefehler. Wort in `lib/aussprache.json` mit Bindestrich eintragen (`Auto-Unfall`) oder den Satz umformulieren.
+- Gesprochener Text und Untertitel brauchen pro Zeile gleich viele Sätze.
+- Die Ausgabe von `audio` zeigt Szenenlänge und Satzstarts; Einblendungen danach ausrichten. Dauer: knapp 3 Minuten.
+- Miro, Dii und Pavoque nie verwenden (Lizenz verbietet kommerzielle Nutzung).

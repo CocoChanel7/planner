@@ -2,7 +2,8 @@ import json,numpy as np,sherpa_onnx as so,soundfile as sf
 import os
 # Stimme je Folge: folgen/<x>/voice.json {"sid":5,"speed":1.2,"pause":0.12} -> Supertonic; ohne Datei -> Thorsten
 V=json.load(open('voice.json')) if os.path.exists('voice.json') else None
-if V:
+if V and V.get('saetze'):pass
+elif V:
     d=os.environ['SUPER_DIR']+'/'
     t=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(*[d+f for f in('duration_predictor.int8.onnx','text_encoder.int8.onnx','vector_estimator.int8.onnx','vocoder.int8.onnx','tts.json','unicode_indexer.bin','voice.bin')]),num_threads=4)))
     def say_(s):
@@ -11,6 +12,8 @@ else:
     d=os.environ['VOICE_DIR']+'/'
     t=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(vits=so.OfflineTtsVitsModelConfig(model=d+'de_DE-thorsten-high.onnx',tokens=d+'tokens.txt',data_dir=d+'espeak-ng-data',noise_scale=.6,length_scale=1.03),num_threads=4)))
     say_=lambda s:t.generate(s,sid=0,speed=1.0)
+if V and V.get('saetze'):   # Satz fuer Satz, mehrere Aufnahmen, die sauberste gewinnt (lib/saetze.py)
+    from saetze import bauen;bauen(V);raise SystemExit
 PAUSE=(V or {}).get('pause',.2)
 S=json.load(open('story.json'));cur=.25;out=[];sc=[];sr=22050
 for i,s in enumerate(S):
