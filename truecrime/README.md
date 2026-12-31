@@ -108,3 +108,9 @@ Dunkle Modellwelt, eine leuchtend orange Figur ohne Gesicht (`mensch`, `lauf`, `
 - Nur erzählen, was mehrere Quellen stützen. Widersprüchliches weglassen oder vorsichtig formulieren, Theorien als Fragen.
 - Nachgebaute Kamerabilder mit "NACHGESTELLT" kennzeichnen. Nichts zeigen, was Trauer andeutet, solange jemand vermisst wird.
 - Bei Vermissten endet das Video mit dem Polizeikontakt, der auch in die Beschreibung gehört.
+
+## Logikrätsel in 3D (Vorbild: Folge 11)
+- Figuren mit Gesicht (`figur`, `kopfB`), Zimmer im Querschnitt (`haus`), Hinweise als Kästen oben (`kasten`, `hinw`). Vor dem Schluss alle Namen und Orte noch einmal als Tafel zeigen, damit man pausieren und mitraten kann.
+- Vor dem Bauen alle Möglichkeiten durchrechnen: genau eine Lösung. Im Bild nie zeigen, wer in welchem Zimmer ist.
+- Nahaufnahmen: Kameralicht herunterregeln (dritter Wert bei `licht3`), sonst überstrahlt helle Haut.
+- Dopamin-Schleife: Jede Szene endet mit einer neuen Frage als Einblendung (WER MACHT SO ETWAS?, WER WAR ES?, HOCHZEITSLIED?, UND DIE 12.?).
