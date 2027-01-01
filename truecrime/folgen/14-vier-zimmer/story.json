@@ -13,8 +13,8 @@
 "id": "falle",
 "lines": [
 [
-"Der Gärtner mit den roten Händen? Falsch. Das ist nur Farbe.",
-"Der *Gärtner* mit den roten Händen? *Falsch*. Das ist nur *Farbe*."
+"Der Gärtner hat rote Hände. Er sagt, das ist nur Farbe. Glaubst du ihm?",
+"Der *Gärtner* hat rote Hände. Er sagt, das ist nur *Farbe*. Glaubst du ihm?"
 ]
 ],
 "pause": 0.2
@@ -23,8 +23,8 @@
 "id": "dich",
 "lines": [
 [
-"Genau darauf hofft der echte Mörder. Finde ihn, bevor diese Kerze ausgeht.",
-"Genau darauf hofft der *echte* Mörder. Finde ihn, bevor diese *Kerze* ausgeht."
+"Aber auch die anderen drei verbergen etwas. Finde den Mörder, bevor diese Kerze ausgeht.",
+"Aber auch die *anderen drei* verbergen etwas. Finde den *Mörder*, bevor diese *Kerze* ausgeht."
 ]
 ],
 "pause": 0.3
