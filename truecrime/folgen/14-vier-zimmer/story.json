@@ -78,64 +78,84 @@
 "warte": 0.5
 },
 {
-"id": "verd",
+"id": "luege",
 "lines": [
 [
-"Merk dir die vier. Die Köchin. Der Arzt. Die Witwe. Und der Gärtner.",
-"Merk dir die vier. Die *Köchin*. Der *Arzt*. Die *Witwe*. Und der *Gärtner*."
+"Und jetzt wird es gemein. Drei von ihnen sagen die Wahrheit. Nur der Mörder lügt.",
+"Und jetzt wird es *gemein*. Drei von ihnen sagen die *Wahrheit*. Nur der Mörder *lügt*."
 ]
 ],
-"pause": 0.55
+"warte": 0.3
 },
 {
-"id": "h1",
+"id": "arzt",
 "lines": [
 [
-"Hinweis eins. Schau auf die Schuhe vom Arzt. Die sind voller Mehl. Er war also in der Küche.",
-"Hinweis *eins*. Schau auf die *Schuhe* vom Arzt. Die sind voller *Mehl*. Er war also in der *Küche*."
+"Der Arzt. In seinem Koffer fehlt eine Spritze.",
+"Der *Arzt*. In seinem Koffer fehlt eine *Spritze*."
+],
+[
+"Die Witwe war direkt unter mir.",
+"„Die *Witwe* war direkt *unter* mir.",
+7
 ]
 ],
-"warte": 0.4
+"warte": 0.45
 },
 {
-"id": "h2",
+"id": "koech",
 "lines": [
 [
-"Hinweis zwei. Die Witwe erzählt dir etwas.",
-"Hinweis *zwei*. Die *Witwe* erzählt dir etwas."
+"Die Köchin. Ihr größtes Messer ist verschwunden.",
+"Die *Köchin*. Ihr größtes *Messer* ist verschwunden."
+],
+[
+"Ich war oben.",
+"„Ich war *oben*.",
+3
 ]
+],
+"warte": 0.45
+},
+{
+"id": "gaert",
+"lines": [
+[
+"Der Gärtner. Er wurde gestern gefeuert.",
+"Der *Gärtner*. Er wurde gestern *gefeuert*."
+],
+[
+"Die Witwe war nicht auf meiner Etage.",
+"„Die *Witwe* war *nicht* auf meiner Etage.",
+8
 ]
+],
+"warte": 0.45
 },
 {
 "id": "witwe",
 "lines": [
 [
-"Im Dunkeln hat jemand laut gehustet. Direkt unter mir.",
-"„Im Dunkeln hat jemand laut *gehustet*. Direkt *unter* mir.",
+"Die Witwe. Sie erbt jetzt das ganze Hotel.",
+"Die *Witwe*. Sie erbt jetzt das *ganze* Hotel."
+],
+[
+"Direkt über mir war die Köchin.",
+"„Direkt *über* mir war die *Köchin*.",
 1
 ]
 ],
-"warte": 0.2
-},
-{
-"id": "h3",
-"lines": [
-[
-"Und nur einer hier ist erkältet, der Gärtner. Die Witwe war also genau über ihm.",
-"Und nur einer hier ist *erkältet*, der *Gärtner*. Die Witwe war also genau *über* ihm."
-]
-],
-"warte": 0.5
+"warte": 0.45
 },
 {
 "id": "frage",
 "lines": [
 [
-"Jetzt bist du dran. Setz alle vier in ihre Zimmer.",
-"Jetzt bist *du* dran. Setz alle vier in ihre *Zimmer*."
+"Alle vier hatten einen Grund. Aber nur einer lügt. Drück auf Pause, wenn du mehr Zeit brauchst.",
+"Alle vier hatten einen *Grund*. Aber nur *einer* lügt. Drück auf *Pause*, wenn du mehr Zeit brauchst."
 ]
 ],
-"warte": 3.2
+"warte": 4.5
 },
 {
 "id": "cdb",
@@ -151,8 +171,8 @@
 "id": "wer",
 "lines": [
 [
-"Wer war in der Bibliothek? Schreib es in die Kommentare.",
-"*Wer* war in der *Bibliothek*? Schreib es in die Kommentare."
+"Vorsicht. Dein erster Verdacht ist vielleicht eine Falle. Also, wer war in der Bibliothek? Schreib deinen Verdacht in die Kommentare.",
+"Vorsicht. Dein *erster* Verdacht ist vielleicht eine *Falle*. Also, *wer* war in der Bibliothek? Schreib *deinen* Verdacht in die Kommentare."
 ]
 ]
 },

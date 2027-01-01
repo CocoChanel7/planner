@@ -72,7 +72,7 @@
   {
    "folge": "14-vier-zimmer",
    "fall": "Vier Zimmer, ein Mörder (eigenes Logikrätsel, detaillierte Figuren)",
-   "hinweis": "Lösung: Köchin. Arzt=Küche (Mehl), Witwe=Bad direkt über Gärtner=Schlafzimmer (gehustet). Buchseite in der Schürzentasche"
+   "hinweis": "Lösung: Arzt. Einer lügt. Arzt und Witwe widersprechen sich; wäre es die Witwe, müsste auch der Gärtner lügen. Gärtner Küche, Köchin Bad, Arzt Bibliothek, Witwe Schlafzimmer"
   }
  ],
  "ideen": [

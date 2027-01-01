@@ -28,8 +28,9 @@ for j in range(4):add(.75+j*(C('start',1)-.8)/4,thud(95+10*j,.15),.7)
 w=band(R.normal(size=n),200,900);w/=abs(w).max();e=np.clip((t-A('hotel'))/.6,0,1)*np.clip((aus-t)/.5,0,1)
 for c in(0,1):m[:,c]+=np.roll(w,c*1500)*.22*e*(.7+.3*np.sin(1.7*t))
 add(aus,tick(700),1.3);add(aus,thud(90,.25),.8);add((aus+an)/2,thud(120,.2),.7);add(an,tick(900),1.2);add(C('tot',1)+.75,boom(),.9)
-for i in range(1,5):add(C('plan',i),thud(200,.1),.5);add(C('verd',i),thud(180,.1),.5)
-add(C('regel',2)+.2,boom(),.6);add(C('h1',2)+.35,bell(1320)[:int(.5*sr)],.08);add(C('h1',3)+.45,thud(160,.12),.8);add(C('h3',1)+.35,thud(160,.12),.8)
-x=C1('frage',1)+.3
+for i in range(1,5):add(C('plan',i),thud(200,.1),.5)
+add(C('regel',2)+.2,boom(),.6);add(C('luege',2)+.2,boom(),.9)
+for k in('arzt','koech','gaert','witwe'):add(C(k,1),thud(150,.15),.7);add(C(k,1)+.45,boom(),.35);add(C(k,2)-.05,bell(990)[:int(.4*sr)],.05)
+x=C1('frage',2)+.2
 while x<sc['frage']['t1']-.3:add(x,heart(),.5);x+=.85
 add(C('ende',2)-.2,riser(2.2),.14);add(weg,wusch(.4),.5);add(weg+.02,boom(),.7)

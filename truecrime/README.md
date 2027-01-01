@@ -108,6 +108,7 @@ Der Nutzer schreibt auch selbst Skripte. Möglichst wortgleich übernehmen, nur 
 - Tante Ruth (Folge 12), nach 2 Std.: 620 Aufrufe, 24 Likes, 6 Kommentare, 19,5 s im Schnitt, 16,5 % bis zum Ende. Kurve: 100 % -> 44 % in den ersten 6 s, danach nur langsam fallend.
 - Also: in den ersten 3 s Gefahr für den Zuschauer ("du bist der Nächste"), alle 0,3-1 s ein neues Bild. KEIN Countdown und kein stehendes Bild am Anfang.
 - Danach langsamer: Figuren einzeln vorstellen, ein Hinweis nach dem anderen, echte Denkpause vor der Frage (story.json: "warte", "pause").
+- Schwierigkeit (Nutzerwunsch): Kein Hinweis darf direkt ein Zimmer verraten. JEDE Person hat etwas Verdächtiges. Muster "drei sagen die Wahrheit, der Mörder lügt" mit vier Aussagen; `lib/raetsel.py` sucht Kombinationen, bei denen jede Aussage nötig ist. Ein naheliegender falscher Verdacht soll Diskussionen auslösen, die echte Lösung bleibt eindeutig.
 - Rätsel mit den detaillierten Figuren (`// REAL`, lib/real.js); Geschichten und News im Klotz-Stil.
 - Nutzerwunsch: Fälle nach dem Prinzip von Mordrätselspielen (Murdoku, A Way Out), aber immer eigene Figuren, Texte und Aufgaben. Eindeutigkeit per Skript durchrechnen.
 
