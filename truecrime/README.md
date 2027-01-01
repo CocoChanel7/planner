@@ -104,6 +104,12 @@ Bildhinweise (Atem, Spange) müssen vor und nach dem Wendepunkt in jeder Szene s
 ## Skripte vom Nutzer (Vorbild: Folge 8)
 Der Nutzer schreibt auch selbst Skripte. Möglichst wortgleich übernehmen, nur "sagt sie" streichen, wenn die Figur eine eigene Stimme hat. Aufbau, der ihm gefällt: Verdächtige mit je einer Aussage, die sich verrät, eine vierte Lösung, die niemand nennt, Frage am Schluss. `"telefon": ["szene"]` in `voice.json` gibt Telefonklang.
 
+## Bildqualität (Nutzerwunsch 1.1.2027, Vorbild @kaevoanimates)
+- Kein Filmkorn, keine dunklen Ränder (`STYLE.glatt` in klotz.js schaltet beides ab), Rendern in vollen 1080x1920.
+- Weich gerundete Kanten, warmes helles Licht, satte Farben, blauer Himmel mit Wolken (`szene({wo:7})`), Figuren mit Kragen, Gürtel, Manschetten.
+- Dunkle Szenen über Farbe (Lila, Blau, Orange) statt über Schwarz oder Grau. Staub als undurchsichtige Wölkchen.
+- Beim Prüfen immer ein Bild in voller Größe ansehen, auf dem Kontaktbogen sieht man Korn nicht.
+
 ## Allegorien auf echte Konflikte (Vorbild: Folge 13)
 - Endet ein Video mit "nicht ausgedacht", braucht jedes Bild einen belegbaren Kern. Vorher recherchieren, Abweichungen vom Nutzerskript offen nennen.
 - Figuren stehen für Staaten/Militär, nie für ein Volk: keine Flaggen, religiösen Zeichen, Gesichtsklischees oder echten Politiker.

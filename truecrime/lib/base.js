@@ -136,7 +136,8 @@ function caption(T){for(const s of TL.scenes)for(const c of s.caps){if(T<c.t0-.0
  g.save();g.translate(W/2,1405);g.scale(sc,sc);g.textAlign='left';g.lineJoin='round';let x=-wd/2;q.forEach(w=>{g.lineWidth=22;g.strokeStyle='rgba(0,0,0,.92)';g.strokeText(w.w,x,0);g.fillStyle=w.h?'#ff3b3f':'#fff';g.globalAlpha=T>=w.t-.05?1:.5;g.fillText(w.w,x,0);g.globalAlpha=1;x+=g.measureText(w.w).width+sp*fs/112});g.restore();return}}
 function render(T){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';rect(0,0,W,H,'#000');const s=TL.scenes.find(s=>T<s.t1)||TL.scenes.at(-1),t=T-s.t0,d=s.t1-s.t0;
  g.save();const hit=HIT.includes(s.id)?Math.exp(-t*7)*16:0;g.translate(hit*Math.sin(t*70),hit*Math.cos(t*61));S[s.id](t,cl(t/d));g.restore();g.globalAlpha=1;
- rect(0,0,W,H,rg(W/2,H*.46,1180,[0,'rgba(0,0,0,0)'],[.55,'rgba(0,0,0,.12)'],[1,'rgba(0,0,0,.6)']));
- const f=Math.round(T*24);g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.13;const m=tiles[(f>>1)%5];for(let y=0;y<H;y+=540)for(let x=0;x<W;x+=540)g.drawImage(m,x,y,540,540);g.restore();
+ const sauber=typeof STYLE!='undefined'&&STYLE.glatt; // Klotz-Stil: kein Filmkorn, keine dunklen Raender
+ if(!sauber)rect(0,0,W,H,rg(W/2,H*.46,1180,[0,'rgba(0,0,0,0)'],[.55,'rgba(0,0,0,.12)'],[1,'rgba(0,0,0,.6)']));
+ if(!sauber){const f=Math.round(T*24);g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.13;const m=tiles[(f>>1)%5];for(let y=0;y<H;y+=540)for(let x=0;x<W;x+=540)g.drawImage(m,x,y,540,540);g.restore()}
  if(T>.1&&s.id!='hook'||t>0){const k=Math.exp(-t*16);if(s.t0>0&&k>.03&&!(typeof STYLE!='undefined'&&STYLE.fluss)){g.globalAlpha=k*.7;rect(0,0,W,H,'#000');g.globalAlpha=1}}
  caption(T)}
