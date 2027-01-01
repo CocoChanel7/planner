@@ -46,7 +46,7 @@
 "Um *Mitternacht* geht plötzlich das Licht *aus*."
 ]
 ],
-"warte": 1.0
+"warte": 0
 },
 {
 "id": "tot",
@@ -56,7 +56,8 @@
 "Eine Minute später ist es wieder *an*. Und der *Besitzer* ist tot."
 ]
 ],
-"warte": 0.3
+"warte": 0.05,
+"pause": 0.2
 },
 {
 "id": "plan",
@@ -75,7 +76,7 @@
 "In jedem Zimmer war genau *ein* Verdächtiger. Der Tote lag in der *Bibliothek*. Wer also dort war, ist der *Mörder*."
 ]
 ],
-"warte": 0.5
+"warte": 0.2
 },
 {
 "id": "luege",
@@ -85,7 +86,7 @@
 "Und jetzt wird es *gemein*. Drei von ihnen sagen die *Wahrheit*. Nur der Mörder *lügt*."
 ]
 ],
-"warte": 0.3
+"warte": 0.1
 },
 {
 "id": "arzt",
@@ -100,7 +101,7 @@
 7
 ]
 ],
-"warte": 0.45
+"warte": 0.2
 },
 {
 "id": "koech",
@@ -115,7 +116,7 @@
 3
 ]
 ],
-"warte": 0.45
+"warte": 0.2
 },
 {
 "id": "gaert",
@@ -130,7 +131,7 @@
 8
 ]
 ],
-"warte": 0.45
+"warte": 0.2
 },
 {
 "id": "witwe",
@@ -145,7 +146,7 @@
 1
 ]
 ],
-"warte": 0.45
+"warte": 0.2
 },
 {
 "id": "frage",
@@ -155,7 +156,7 @@
 "Alle vier hatten einen *Grund*. Aber nur *einer* lügt. Drück auf *Pause*, wenn du mehr Zeit brauchst."
 ]
 ],
-"warte": 4.5
+"warte": 0.4
 },
 {
 "id": "cdb",
@@ -165,7 +166,7 @@
 "Drei. Zwei. Eins."
 ]
 ],
-"pause": 0.75
+"pause": 0.6
 },
 {
 "id": "wer",
