@@ -114,3 +114,9 @@ Dunkle Modellwelt, eine leuchtend orange Figur ohne Gesicht (`mensch`, `lauf`, `
 - Vor dem Bauen alle Möglichkeiten durchrechnen: genau eine Lösung. Im Bild nie zeigen, wer in welchem Zimmer ist.
 - Nahaufnahmen: Kameralicht herunterregeln (dritter Wert bei `licht3`), sonst überstrahlt helle Haut.
 - Dopamin-Schleife: Jede Szene endet mit einer neuen Frage als Einblendung (WER MACHT SO ETWAS?, WER WAR ES?, HOCHZEITSLIED?, UND DIE 12.?).
+
+## Erzählweise ab Folge 12 (Vorbilder des Nutzers)
+- Sprecher tiefer und schneller, kurze Pausen: voice.json wie Folge 12 (speed 1.17, tief 5:0.9, Punkt 0.31 s).
+- Konsequent Du-Form, der Zuschauer ist Teil der Szene. Jeder Satz bringt eine neue Information, der letzte Satz dreht alles.
+- Titel schon im allerersten Bild. Nach Möglichkeit Endlosschleife (letztes Bild = erstes Bild).
+- Figuren mit geformten Gesichtern, Lidern und Atem: `kopfgeo`, `kopf3`, `person` in folgen/12-einer-ist-tot/scenes.js.

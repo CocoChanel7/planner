@@ -1,0 +1,151 @@
+[
+{
+"id": "start",
+"lines": [
+[
+"Sechs Menschen sitzen am Tisch. Einer von ihnen ist seit gestern tot. Du hast drei Sekunden.",
+"*Sechs Menschen* sitzen am Tisch. *Einer* von ihnen ist seit gestern *tot*. Du hast *drei Sekunden*."
+]
+]
+},
+{
+"id": "cda",
+"lines": [
+[
+"Drei. Zwei. Eins.",
+"Drei. Zwei. Eins."
+]
+]
+},
+{
+"id": "ruth",
+"lines": [
+[
+"Es ist Tante Ruth. Im Zimmer ist es eiskalt, aber vor ihrem Mund dampft kein Atem.",
+"Es ist *Tante Ruth*. Im Zimmer ist es *eiskalt*, aber vor ihrem Mund dampft *kein Atem*."
+]
+]
+},
+{
+"id": "leicht",
+"lines": [
+[
+"Das war der leichte Teil.",
+"Das war der *leichte* Teil."
+]
+]
+},
+{
+"id": "ausa",
+"lines": [
+[
+"Licht aus. Licht an.",
+"*Licht aus*. *Licht an*."
+]
+]
+},
+{
+"id": "leer",
+"lines": [
+[
+"Ruths Stuhl ist leer. Aber niemand ist aufgestanden. Und die Tür ist abgeschlossen.",
+"Ruths Stuhl ist *leer*. Aber *niemand* ist aufgestanden. Und die Tür ist *abgeschlossen*."
+],
+[
+"Wo ist denn Ruth?",
+"„Wo ist denn Ruth?“",
+9
+],
+[
+"Sie war doch tot!",
+"„Sie war doch tot!“",
+3
+],
+[
+"Wo ist die Leiche?",
+"Wo ist die *Leiche*?"
+]
+]
+},
+{
+"id": "fuss",
+"lines": [
+[
+"Dir fällt der Löffel runter. Also schaust du unter den Tisch. Zähl die Füße.",
+"Dir fällt der *Löffel* runter. Also schaust du *unter den Tisch*. Zähl die *Füße*."
+]
+]
+},
+{
+"id": "cdb",
+"lines": [
+[
+"Drei. Zwei. Eins.",
+"Drei. Zwei. Eins."
+]
+]
+},
+{
+"id": "zwoelf",
+"lines": [
+[
+"Fünf Menschen. Aber zwölf Füße. Und zwei davon bewegen sich.",
+"*Fünf* Menschen. Aber *zwölf* Füße. Und zwei davon *bewegen* sich."
+]
+]
+},
+{
+"id": "ausb",
+"lines": [
+[
+"Licht aus. Etwas berührt dein Bein. Ein Schrei. Licht an.",
+"*Licht aus*. Etwas berührt *dein Bein*. Ein *Schrei*. *Licht an*."
+]
+]
+},
+{
+"id": "paul",
+"lines": [
+[
+"Onkel Paul liegt mit dem Gesicht in der Suppe. In seinem Nacken steckt eine Gabel. Und keiner hat etwas gesehen.",
+"*Onkel Paul* liegt mit dem Gesicht in der *Suppe*. In seinem Nacken steckt eine *Gabel*. Und *keiner* hat etwas gesehen."
+]
+]
+},
+{
+"id": "lebt",
+"lines": [
+[
+"Aber Tote stechen nicht zu. Ruth hat nie aufgehört zu leben. Sie hat nur die Luft angehalten. Und auf den richtigen Moment gewartet.",
+"Aber *Tote* stechen nicht zu. Ruth hat *nie aufgehört* zu leben. Sie hat nur die *Luft angehalten*. Und auf den *richtigen Moment* gewartet."
+]
+]
+},
+{
+"id": "falsch",
+"lines": [
+[
+"Du hast auf die Falsche getippt.",
+"Du hast auf die *Falsche* getippt."
+]
+]
+},
+{
+"id": "denn",
+"lines": [
+[
+"Denn einer hier ist wirklich seit gestern tot. Er hat den ganzen Abend mit dir am Tisch gesessen. Er hat dich die ganze Zeit angesehen. Er hat sogar gesprochen. Nur seine Lippen haben sich nie bewegt.",
+"Denn *einer hier* ist *wirklich* seit gestern tot. Er hat den *ganzen Abend* mit dir am Tisch gesessen. Er hat *dich* die ganze Zeit *angesehen*. Er hat sogar *gesprochen*. Nur seine *Lippen* haben sich *nie bewegt*."
+]
+]
+},
+{
+"id": "hin",
+"lines": [
+[
+"Schau noch mal genau hin.",
+"Schau noch mal *genau hin*."
+]
+]
+}
+]

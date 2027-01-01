@@ -53,6 +53,11 @@
    "folge": "11-haus-der-puppen",
    "fall": "Das Haus der Puppen (Skript vom Nutzer, Logikrätsel, 3D)",
    "hinweis": "Arzt Küche, Dienstmädchen Werkstatt, Valentin Puppenzimmer (Täter), Witwe Schlafzimmer; zwölfte Puppe ist Clara"
+  },
+  {
+   "folge": "12-einer-ist-tot",
+   "fall": "Einer am Tisch ist tot (Skript vom Nutzer, Suchrätsel mit Endlosschleife, 3D)",
+   "hinweis": "Lösung: Opa am Kopfende; blinzelt und atmet nie, Dampf kommt aus seiner Tasse, Lippen still, Mutter spricht für ihn"
   }
  ],
  "ideen": [
