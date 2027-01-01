@@ -8,6 +8,7 @@ case $2 in
  audio) python3 "$R/lib/tts.py";;
  test) rm -f t_*.jpg; node render.js test ${3:-.62}; ffmpeg -y -loglevel error -framerate 1 -i t_%02d.jpg -vf scale=330:-1,tile=6x3 -frames:v 1 sheet.jpg;;
  video) rm -f part*.mp4; for i in 0 1 2 3; do node render.js full $i 4 & done; sound; wait
+  for i in 0 1 2 3; do ffprobe -v error part$i.mp4 || { echo "ABBRUCH: Teil $i fehlt"; exit 1; }; done
   for i in 0 1 2 3; do echo "file part$i.mp4"; done > l.txt
   ffmpeg -y -loglevel error -f concat -safe 0 -i l.txt -i mix.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$1.mp4"
   ffmpeg -y -loglevel error -i "$1.mp4" -vf fps=1/3.2,scale=240:-1,tile=8x5 -frames:v 1 sheet2.jpg & python3 "$R/lib/asr.py" 2>/dev/null; wait; ls -la "$B/$1.mp4";;
