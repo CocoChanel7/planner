@@ -68,6 +68,11 @@
    "folge": "13-stadt-hinter-dem-zaun",
    "fall": "Die Stadt hinter dem Zaun (Skript vom Nutzer, In-dieser-Stadt-Allegorie auf Gaza, Klotz-Stil)",
    "hinweis": "Meer-Satz auf 'hinauszufahren' geändert (Fakten). Riese ohne Flagge und religiöse Zeichen; Tote nie gezeigt"
+  },
+  {
+   "folge": "14-vier-zimmer",
+   "fall": "Vier Zimmer, ein Mörder (eigenes Logikrätsel, detaillierte Figuren)",
+   "hinweis": "Lösung: Köchin. Arzt=Küche (Mehl), Witwe=Bad direkt über Gärtner=Schlafzimmer (gehustet). Buchseite in der Schürzentasche"
   }
  ],
  "ideen": [
@@ -83,6 +88,7 @@
  ],
  "fiktiv_ideen": [
   "Du-Perspektive mit laufender Uhr und Entscheidung A/B am Ende",
-  "Nutzeridee (@thraexxer, 9,7 Mio.): allein im fremden Haus, Besuch hat heimlich die Kellertür entriegelt, Strom fällt zweimal aus, Hund knurrt zur Kellertreppe. Stil: rote Silhouetten auf Schwarz, eine fließende Kamerafahrt ohne Schnitte, kleine gelbe Untertitel. Vorlage ist ein echter Mordfall (2006), daher nur eigene erfundene Geschichte ohne echte Namen und Fotos"
+  "Nutzeridee (@thraexxer, 9,7 Mio.): allein im fremden Haus, Besuch hat heimlich die Kellertür entriegelt, Strom fällt zweimal aus, Hund knurrt zur Kellertreppe. Stil: rote Silhouetten auf Schwarz, eine fließende Kamerafahrt ohne Schnitte, kleine gelbe Untertitel. Vorlage ist ein echter Mordfall (2006), daher nur eigene erfundene Geschichte ohne echte Namen und Fotos",
+  "Ausbruch zu zweit in der Du-Form (Prinzip kooperativer Ausbruchsspiele): Zuschauer entscheidet zwischen zwei Wegen, eigene Figuren und Handlung"
  ]
 }

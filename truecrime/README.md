@@ -104,6 +104,13 @@ Bildhinweise (Atem, Spange) müssen vor und nach dem Wendepunkt in jeder Szene s
 ## Skripte vom Nutzer (Vorbild: Folge 8)
 Der Nutzer schreibt auch selbst Skripte. Möglichst wortgleich übernehmen, nur "sagt sie" streichen, wenn die Figur eine eigene Stimme hat. Aufbau, der ihm gefällt: Verdächtige mit je einer Aussage, die sich verrät, eine vierte Lösung, die niemand nennt, Frage am Schluss. `"telefon": ["szene"]` in `voice.json` gibt Telefonklang.
 
+## Zuschauerdaten und Regeln für Rätsel (1.1.2027)
+- Tante Ruth (Folge 12), nach 2 Std.: 620 Aufrufe, 24 Likes, 6 Kommentare, 19,5 s im Schnitt, 16,5 % bis zum Ende. Kurve: 100 % -> 44 % in den ersten 6 s, danach nur langsam fallend.
+- Also: in den ersten 3 s Gefahr für den Zuschauer ("du bist der Nächste"), alle 0,3-1 s ein neues Bild. KEIN Countdown und kein stehendes Bild am Anfang.
+- Danach langsamer: Figuren einzeln vorstellen, ein Hinweis nach dem anderen, echte Denkpause vor der Frage (story.json: "warte", "pause").
+- Rätsel mit den detaillierten Figuren (`// REAL`, lib/real.js); Geschichten und News im Klotz-Stil.
+- Nutzerwunsch: Fälle nach dem Prinzip von Mordrätselspielen (Murdoku, A Way Out), aber immer eigene Figuren, Texte und Aufgaben. Eindeutigkeit per Skript durchrechnen.
+
 ## Bildqualität (Nutzerwunsch 1.1.2027, Vorbild @kaevoanimates)
 - Kein Filmkorn, keine dunklen Ränder (`STYLE.glatt` in klotz.js schaltet beides ab), Rendern in vollen 1080x1920.
 - Weich gerundete Kanten, warmes helles Licht, satte Farben, blauer Himmel mit Wolken (`szene({wo:7})`), Figuren mit Kragen, Gürtel, Manschetten.

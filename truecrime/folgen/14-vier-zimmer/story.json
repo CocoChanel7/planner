@@ -1,0 +1,168 @@
+[
+{
+"id": "start",
+"lines": [
+[
+"Einer dieser vier ist der Mörder. Und du bist der Nächste.",
+"Einer dieser vier ist der *Mörder*. Und *du* bist der Nächste."
+]
+],
+"pause": 0.16
+},
+{
+"id": "falle",
+"lines": [
+[
+"Der Gärtner mit den roten Händen? Falsch. Das ist nur Farbe.",
+"Der *Gärtner* mit den roten Händen? *Falsch*. Das ist nur *Farbe*."
+]
+],
+"pause": 0.2
+},
+{
+"id": "dich",
+"lines": [
+[
+"Genau darauf hofft der echte Mörder. Finde ihn, bevor diese Kerze ausgeht.",
+"Genau darauf hofft der *echte* Mörder. Finde ihn, bevor diese *Kerze* ausgeht."
+]
+],
+"pause": 0.3
+},
+{
+"id": "hotel",
+"lines": [
+[
+"Ein Hotel in den Bergen. Draußen wütet ein Schneesturm. Niemand kommt rein. Niemand kommt raus.",
+"Ein *Hotel* in den Bergen. Draußen wütet ein *Schneesturm*. Niemand kommt *rein*. Niemand kommt *raus*."
+]
+]
+},
+{
+"id": "strom",
+"lines": [
+[
+"Um Mitternacht geht plötzlich das Licht aus.",
+"Um *Mitternacht* geht plötzlich das Licht *aus*."
+]
+],
+"warte": 1.0
+},
+{
+"id": "tot",
+"lines": [
+[
+"Eine Minute später ist es wieder an. Und der Besitzer ist tot.",
+"Eine Minute später ist es wieder *an*. Und der *Besitzer* ist tot."
+]
+],
+"warte": 0.3
+},
+{
+"id": "plan",
+"lines": [
+[
+"So sieht das Haus aus. Oben links ist die Küche. Oben rechts ist das Bad. Unten links ist die Bibliothek. Und unten rechts das Schlafzimmer.",
+"So sieht das Haus aus. Oben links ist die *Küche*. Oben rechts ist das *Bad*. Unten links ist die *Bibliothek*. Und unten rechts das *Schlafzimmer*."
+]
+]
+},
+{
+"id": "regel",
+"lines": [
+[
+"In jedem Zimmer war genau ein Verdächtiger. Der Tote lag in der Bibliothek. Wer also dort war, ist der Mörder.",
+"In jedem Zimmer war genau *ein* Verdächtiger. Der Tote lag in der *Bibliothek*. Wer also dort war, ist der *Mörder*."
+]
+],
+"warte": 0.5
+},
+{
+"id": "verd",
+"lines": [
+[
+"Merk dir die vier. Die Köchin. Der Arzt. Die Witwe. Und der Gärtner.",
+"Merk dir die vier. Die *Köchin*. Der *Arzt*. Die *Witwe*. Und der *Gärtner*."
+]
+],
+"pause": 0.55
+},
+{
+"id": "h1",
+"lines": [
+[
+"Hinweis eins. Schau auf die Schuhe vom Arzt. Die sind voller Mehl. Er war also in der Küche.",
+"Hinweis *eins*. Schau auf die *Schuhe* vom Arzt. Die sind voller *Mehl*. Er war also in der *Küche*."
+]
+],
+"warte": 0.4
+},
+{
+"id": "h2",
+"lines": [
+[
+"Hinweis zwei. Die Witwe erzählt dir etwas.",
+"Hinweis *zwei*. Die *Witwe* erzählt dir etwas."
+]
+]
+},
+{
+"id": "witwe",
+"lines": [
+[
+"Im Dunkeln hat jemand laut gehustet. Direkt unter mir.",
+"„Im Dunkeln hat jemand laut *gehustet*. Direkt *unter* mir.",
+1
+]
+],
+"warte": 0.2
+},
+{
+"id": "h3",
+"lines": [
+[
+"Und nur einer hier ist erkältet, der Gärtner. Die Witwe war also genau über ihm.",
+"Und nur einer hier ist *erkältet*, der *Gärtner*. Die Witwe war also genau *über* ihm."
+]
+],
+"warte": 0.5
+},
+{
+"id": "frage",
+"lines": [
+[
+"Jetzt bist du dran. Setz alle vier in ihre Zimmer.",
+"Jetzt bist *du* dran. Setz alle vier in ihre *Zimmer*."
+]
+],
+"warte": 3.2
+},
+{
+"id": "cdb",
+"lines": [
+[
+"Drei. Zwei. Eins.",
+"Drei. Zwei. Eins."
+]
+],
+"pause": 0.75
+},
+{
+"id": "wer",
+"lines": [
+[
+"Wer war in der Bibliothek? Schreib es in die Kommentare.",
+"*Wer* war in der *Bibliothek*? Schreib es in die Kommentare."
+]
+]
+},
+{
+"id": "ende",
+"lines": [
+[
+"Aber schnell. Die Kerze ist fast aus. Und der Mörder steht direkt vor dir.",
+"Aber *schnell*. Die Kerze ist fast *aus*. Und der Mörder steht *direkt* vor dir."
+]
+]
+}
+]

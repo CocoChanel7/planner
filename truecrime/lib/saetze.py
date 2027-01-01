@@ -58,9 +58,9 @@ def bauen(V):
             if z is not None and (V.get('hall') is True or z in (V.get('hall') or [])):
                 w=np.random.default_rng(1).normal(size=int(1.1*sr))*np.exp(-np.arange(int(1.1*sr))/sr*7);y=np.convolve(np.pad(x,(0,len(w))),w)[:len(x)+len(w)];x=(.8*np.pad(x,(0,len(w)))+.13*y/abs(y).max()).astype(np.float32);x*=.8/abs(x).max()
             if l==len(o['lines']):o['lines'].append(dict(t0=cur))
-            o['caps'].append(dict(t0=cur,t1=cur+len(x)/sr,text=show));out.append((int(cur*sr),x));cur+=len(x)/sr+V['pause'][say[-1]]
+            o['caps'].append(dict(t0=cur,t1=cur+len(x)/sr,text=show));out.append((int(cur*sr),x));cur+=len(x)/sr+s.get('pause',V['pause'][say[-1]])   # story.json: "pause" je Szene, "warte" = Denkpause am Szenenende
             if e:print('PRUEFEN',s['id'],'|',say,'->',h)
-        cur+=V['scene_pause'];o['t1']=cur;sc.append(o)
+        cur+=V['scene_pause']+s.get('warte',0);o['t1']=cur;sc.append(o)
     for a,b in zip(sc,sc[1:]):a['t1']=b['t0']=b['t0']-.15
     D=cur+V.get('tail',0);sc[-1]['t1']=D;v=np.zeros(int((D+.5)*sr),np.float32)
     for o,x in out:v[o:o+len(x)]+=x
