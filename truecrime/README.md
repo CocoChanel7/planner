@@ -1,5 +1,13 @@
 # True-Crime-Kanal: Produktionsanleitung
 
+## STANDARD FÜR ALLE VIDEOS (Entscheidung des Nutzers, 1.1.2027)
+Jedes neue Video, egal ob Rätsel, Grusel, echter Fall oder News, entsteht im Klotz-Stil von `folgen/n01-silvesternacht`. Das ersetzt frühere Angaben zum Bildstil; die Regeln zu Logik, Hook und Faktencheck gelten weiter.
+- `scenes.js` beginnt mit `// KLOTZ`, Figuren und Kulissen aus `lib/klotz.js`. Neue Teile dort ergänzen, damit sie wiederverwendbar sind.
+- Stimme wie n01: sid 5, speed 1.2, tief 0.93, kurze Pausen. Untertitel groß, weiß mit Gelb.
+- Dopaminschleife: Cliffhanger in den ersten Sekunden, Fortschrittsanzeige bis zur Auflösung (Zündschnur, sonst ein zum Thema passendes Gegenstück), alle 2-3 Sekunden ein neues Bild, klare Frage am Ende.
+- Rätsel: Hinweise groß und eindeutig zeigen (Gegenstände, Farben, Anzahl, Uhr, Spuren), nicht über feine Mimik.
+- Grusel: dunkleres Licht, ruhigere Musik. Echte Fälle: Opfer respektvoll, keine Gags.
+
 Auslöser: Der Nutzer schreibt „Neues Video“. Dann diese Schritte abarbeiten.
 
 1. **Vorbereiten:** `./setup.sh` (nur in einer neuen Umgebung).
