@@ -104,6 +104,13 @@ Bildhinweise (Atem, Spange) müssen vor und nach dem Wendepunkt in jeder Szene s
 ## Skripte vom Nutzer (Vorbild: Folge 8)
 Der Nutzer schreibt auch selbst Skripte. Möglichst wortgleich übernehmen, nur "sagt sie" streichen, wenn die Figur eine eigene Stimme hat. Aufbau, der ihm gefällt: Verdächtige mit je einer Aussage, die sich verrät, eine vierte Lösung, die niemand nennt, Frage am Schluss. `"telefon": ["szene"]` in `voice.json` gibt Telefonklang.
 
+## Allegorien auf echte Konflikte (Vorbild: Folge 13)
+- Endet ein Video mit "nicht ausgedacht", braucht jedes Bild einen belegbaren Kern. Vorher recherchieren, Abweichungen vom Nutzerskript offen nennen.
+- Figuren stehen für Staaten/Militär, nie für ein Volk: keine Flaggen, religiösen Zeichen, Gesichtsklischees oder echten Politiker.
+- Tote nicht zeigen (Lichter, leere Stühle, Trümmer). Opfer aller Seiten gleich ernst behandeln.
+- Beschreibung kennzeichnet das Video als symbolische Erzählung/Satire.
+- Papierdrachen an der Schnur ist die Fortschrittsanzeige; das Mädchen am Ende trägt ihn.
+
 ## Serie "In dieser Stadt ..." in 3D (Vorbild: Folge 9)
 Eigene Reihe neben den Krimirätseln, Trendvorlage des Nutzers: @jexario (13,9 Mio.). Nur die Machart übernehmen (3D, leuchtende Farben bei Nacht, bewegte Kamera, ein bis zwei Wörter groß in Gelb), nie Figuren oder Texte.
 - Beginnt `scenes.js` mit `// 3D`, lädt `build.sh` three.js und `lib/drei.js` (Maschen-Material `wolle`, `puppe`, `faden`, `welt`, `dreh`, `kam`, `bild`). `setup.sh` baut `three-bundle.js`.
