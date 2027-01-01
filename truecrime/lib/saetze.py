@@ -44,7 +44,7 @@ def satz(a):
         if e==0 and k>=1 and fall<-2:break
     pickle.dump(best,open(K,'wb'));return best
 def bauen(V):
-    S=json.load(open('story.json'));sp=lambda x:[y.strip() for y in re.findall(r'[^.!?]+[.!?]+',x)]
+    S=json.load(open('story.json'));sp=lambda x:[y.strip() for y in re.findall(r'(?:[^.!?]|(?<=\d)\.(?=\d))+[.!?]+',x)]
     P=[(i,l,a,b,(m or [None])[0]) for i,s in enumerate(S) for l,(u,w,*m) in enumerate(s['lines']) for a,b in zip(sp(u),sp(w),strict=True)]
     with Pool(4,init,(V,)) as p:A=p.map(satz,[(q[2],q[4]) for q in P],chunksize=1)
     cur=.2;out=[];sc=[]

@@ -120,3 +120,8 @@ Dunkle Modellwelt, eine leuchtend orange Figur ohne Gesicht (`mensch`, `lauf`, `
 - Konsequent Du-Form, der Zuschauer ist Teil der Szene. Jeder Satz bringt eine neue Information, der letzte Satz dreht alles.
 - Titel schon im allerersten Bild. Nach Möglichkeit Endlosschleife (letztes Bild = erstes Bild).
 - Figuren mit geformten Gesichtern, Lidern und Atem: `kopfgeo`, `kopf3`, `person` in folgen/12-einer-ist-tot/scenes.js.
+
+## Zweite Nische: News im Klotz-Stil (ab n01)
+- Baukasten `lib/klotz.js` (wird eingebunden, wenn scenes.js mit `// KLOTZ` beginnt): `figur, pose, lauf, sitzen, auto, haus, szene, himmel, feuer, rauch, teil, boeller, ort, zahl, ti`. Eigene Blockfiguren, keine fremden Logos oder Avatare.
+- Aufbau: Cliffhanger aus einem echten Fall, Zündschnur oben als Fortschritt, 4-5 Stationen mit Ortskarte und großer Zahl, Auflösung, Abstimmungsfrage.
+- Vor dem Bau jede Zahl und jeden Ort per Websuche prüfen. Todesfälle ruhig zeigen: kein Gag, kein Opfer im Bild, Musik leise.
